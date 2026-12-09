@@ -107,6 +107,19 @@
       }
     ]
   },
+  "microbial_range_expansion": {
+    "root": "/notes/qbio_course/microbial_range_expansion/",
+    "directory": "microbial_range_expansion",
+    "parts": [
+      {
+        "slug": "fisher_kpp",
+        "title": "序幕——Fisher–KPP 方程",
+        "summary": "从沿海岸线传播的有利基因出发，建立反应扩散方程，推导行波存在与速度选择，再回到双色菌落里的谱系扇区。",
+        "kind": "正文与推导",
+        "source": "microbial_range_expansion/01_fisher_kpp.md"
+      }
+    ]
+  },
   "stochastic_dynamics": {
     "root": "/notes/qbio_course/stochastic_dynamics/",
     "directory": "stochastic_dynamics",

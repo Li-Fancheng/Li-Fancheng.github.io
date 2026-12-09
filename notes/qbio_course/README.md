@@ -12,6 +12,8 @@
 
 上面的链接是各主题的源文件目录；编号为 `01_`、`02_` 等的 Markdown 文件是各篇正文，图片与源文件放在同一主题目录。原有四个主题沿用原有章节、公式和图号；新增的随机动力学主题按三篇独立编号。各篇围绕具体的生长、刺激和测量情景，说明模型为什么这样建立、结果怎样理解，以及哪些实验可以区分不同解释。
 
+延伸专题 The statistical physics of microbial range expansion 从[第一章《序幕——Fisher–KPP 方程》](microbial_range_expansion/01_fisher_kpp.md)开始，讨论确定性波速与菌落前沿的遗传漂变。
+
 网站阅读入口为 `/notes/qbio_course/`，各主题原网址保留为阅读目录，并兼容指向旧章节的锚点链接。阅读顺序与目录摘要记录在 `data/qbio_series.json` 中。趋化的复现命令见其 README。
 
 自制图共用 [plot_style.py](plot_style.py)：文字使用 Arial（缺少时回退到可用的无衬线字体），公式使用 Computer Modern，导出保留字形轮廓的 SVG 与 300 dpi PNG。网页优先使用 SVG，图片可点击查看原图。自制图与论文图的展示宽度逐张记录于仓库的 `data/qbio_figures.json`，按信息密度调整；论文原图文件保持不变。

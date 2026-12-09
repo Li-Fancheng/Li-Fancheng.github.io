@@ -76,5 +76,6 @@
   "stochastic_dynamics/figures/09_persistence_and_diffusion": {"width": 800, "kind": "model"},
   "stochastic_dynamics/figures/10_discrete_and_gaussian": {"width": 800, "kind": "model"},
   "stochastic_dynamics/figures/11_quasistationary_extinction": {"width": 840, "kind": "model"},
-  "stochastic_dynamics/figures/12_gaussian_density_and_circulation": {"width": 920, "kind": "model"}
+  "stochastic_dynamics/figures/12_gaussian_density_and_circulation": {"width": 920, "kind": "model"},
+  "microbial_range_expansion/figures/01_fisher_kpp_front": {"width": 820, "kind": "model"}
 }
