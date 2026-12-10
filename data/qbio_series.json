@@ -32,22 +32,22 @@
     "parts": [
       {
         "slug": "gradient",
-        "title": "从浓度梯度到可靠的表达边界",
-        "summary": "沿着 Bicoid 的产生、扩散、基因调控与分子读取，解释空间边界怎样形成，又为何会波动。",
-        "kind": "正文与补充推导",
+        "title": "果蝇胚胎怎样建立空间坐标？",
+        "summary": "从 French flag 模型和 Bicoid 剂量实验出发，解释连续浓度怎样形成表达边界，以及 gap 基因之间的交叉调控怎样推动边界移动。",
+        "kind": "正文",
         "source": "positional_information/01_gradient.md"
       },
       {
         "slug": "joint_decoding",
-        "title": "多个基因怎样共同确定位置",
-        "summary": "把联合表达看作位置读数，连接噪声几何、Fisher 信息、位置后验与全局互信息。",
+        "title": "从分子噪声到条纹预测",
+        "summary": "用分子采样、噪声协方差和互信息量化定位精度，再用固定的野生型解码器预测扰动胚胎的 pair-rule 条纹。",
         "kind": "正文与补充推导",
         "source": "positional_information/02_joint_decoding.md"
       },
       {
         "slug": "network_optimization",
-        "title": "怎样的调控网络能产生可靠的位置图案",
-        "summary": "从信息最大化的表达曲线出发，加入反应动力学、分子资源与下游读取，比较模型预测和发育实验。",
+        "title": "位置还编码在表达历史和邻域里吗？",
+        "summary": "比较瞬时状态与表达历史的预测，区分单核绝对位置和集体空间顺序，再讨论邻域解码与受限的编码网络优化。",
         "kind": "正文与补充推导",
         "source": "positional_information/03_network_optimization.md"
       }
@@ -117,6 +117,34 @@
         "summary": "从沿海岸线传播的有利基因出发，建立反应扩散方程，推导行波存在与速度选择，再回到双色菌落里的谱系扇区。",
         "kind": "正文与推导",
         "source": "microbial_range_expansion/01_fisher_kpp.md"
+      },
+      {
+        "slug": "frontier",
+        "title": "第一幕——统计物理学家走进培养皿",
+        "summary": "双色菌落显露出创始者涨落。踏脚石模型和等时几何把一条活跃边缘变成可计算的扇区。",
+        "kind": "2007–2012",
+        "source": "microbial_range_expansion/02_frontier.md"
+      },
+      {
+        "slug": "ecology",
+        "title": "第二幕——前沿上的细胞开始互相供养",
+        "summary": "从交叉供养酵母的色块出发，看频率依赖选择、人口密度与代谢物扩散怎样重写前沿竞争。",
+        "kind": "2011–2015",
+        "source": "microbial_range_expansion/03_ecology.md"
+      },
+      {
+        "slug": "mechanics_and_shape",
+        "title": "第三幕——菌落内部和前沿形状回到方程",
+        "summary": "沿着生长推挤与界面粗糙化两条路线，追问扩张速度如何产生、形状如何反过来挑选谱系。",
+        "kind": "2013–2026",
+        "source": "microbial_range_expansion/04_mechanics_and_shape.md"
+      },
+      {
+        "slug": "epilogue",
+        "title": "尾声——在营养、位移和谱系相遇的地方",
+        "summary": "提出我的研究切口，并附物理工具迁移图与生物膜双线史。",
+        "kind": "尾声与反思",
+        "source": "microbial_range_expansion/05_epilogue.md"
       }
     ]
   },

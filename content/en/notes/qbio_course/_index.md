@@ -10,4 +10,4 @@ Personal study notes in the context of **Introduction to Quantitative Biology, W
 
 The [Chinese collection](/notes/qbio_course/) includes notes on [cell division and population growth](/notes/qbio_course/single_cell_to_population_growth/), [gene regulatory networks](/notes/qbio_course/grn_theory/), [positional information](/notes/qbio_course/positional_information/), [chemotaxis](/notes/qbio_course/chemotaxis/), and [stochastic dynamics in living systems](/notes/qbio_course/stochastic_dynamics/).
 
-The [microbial range expansion series](/notes/qbio_course/microbial_range_expansion/) opens with the Fisher–KPP equation and the question of what sets the speed of an expanding population.
+The [microbial range expansion series](/notes/qbio_course/microbial_range_expansion/) traces how researchers moved from Fisher–KPP waves to founder fluctuations, cross-feeding, mechanical pushing, and rough growth fronts.

@@ -4,15 +4,15 @@
 
 - [从单细胞分裂差异到群体增长](single_cell_to_population_growth/cell_cycle_correlations_note.md)
 - [基因调控网络的理论](grn/GRN_theory.md)
-- [基因表达如何编码空间位置](positional_information/positional_information_note.md)
+- [果蝇胚胎怎样编码空间位置？](positional_information/positional_information_note.md)
 - [趋化：从随机游走到集体模式形成](chemotaxis/lecture_notes.md)
 - [生命系统中的随机动力学](stochastic_dynamics/stochastic_dynamics_note.md)
 
 五个主题各分为 3 篇，共 15 篇。每篇围绕一个完整问题，从模型的起点讲到结果的解释和检验；多数篇目的技术推导与补充问题归在篇末，可按需要展开。趋化的三篇依次讨论单细胞输运、浓度感知与精度限制、信号反馈和集体聚集，其中感知篇的推导直接随正文展开。随机动力学的三篇从表达涨落出发，依次讨论有效随机性与隐藏状态、从反应事件建立动力学、时间关联与稀有事件的后果。同一个生灭模型连接不同理论描述，主要推导随问题展开，技术计算归入常规附录。
 
-上面的链接是各主题的源文件目录；编号为 `01_`、`02_` 等的 Markdown 文件是各篇正文，图片与源文件放在同一主题目录。原有四个主题沿用原有章节、公式和图号；新增的随机动力学主题按三篇独立编号。各篇围绕具体的生长、刺激和测量情景，说明模型为什么这样建立、结果怎样理解，以及哪些实验可以区分不同解释。
+上面的链接是各主题的源文件目录；编号为 `01_`、`02_` 等的 Markdown 文件是各篇正文，图片与源文件放在同一主题目录。位置编码按六个问题展开，从母源梯度到有噪声的解码，再到表达历史与空间关联。随机动力学主题按三篇独立编号。各篇围绕具体的生长、刺激和测量情景，说明模型为什么这样建立、结果怎样理解，以及哪些实验可以区分不同解释。
 
-延伸专题 The statistical physics of microbial range expansion 从[第一章《序幕——Fisher–KPP 方程》](microbial_range_expansion/01_fisher_kpp.md)开始，讨论确定性波速与菌落前沿的遗传漂变。
+延伸专题 The statistical physics of microbial range expansion 依次阅读[序幕](microbial_range_expansion/01_fisher_kpp.md)、[第一幕](microbial_range_expansion/02_frontier.md)、[第二幕](microbial_range_expansion/03_ecology.md)、[第三幕](microbial_range_expansion/04_mechanics_and_shape.md)和[尾声](microbial_range_expansion/05_epilogue.md)。
 
 [Menon–Korolev 模型](microbial_range_expansion/menon_korolev.md)是该专题的扩展笔记，讨论交叉供养与空间失混。
 
