@@ -32,24 +32,45 @@
     "parts": [
       {
         "slug": "gradient",
-        "title": "果蝇胚胎怎样建立空间坐标？",
-        "summary": "从 French flag 模型和 Bicoid 剂量实验出发，解释连续浓度怎样形成表达边界，以及 gap 基因之间的交叉调控怎样推动边界移动。",
+        "title": "浓度梯度怎样给胚胎定坐标？",
+        "summary": "从 Bicoid 的剂量实验和扩散—降解模型出发，解释一条连续浓度梯度如何指定边界，以及组合调控如何划出一条条纹。",
         "kind": "正文",
         "source": "positional_information/01_gradient.md"
       },
       {
+        "slug": "gap_dynamics",
+        "title": "已经建立的 gap 表达域为什么还会移动？",
+        "summary": "沿着 Jaeger 的域移动观测和 Manu 的相空间分析，理解基因网络怎样在改变图案的同时压低跨胚胎变异。",
+        "kind": "正文与推导",
+        "source": "positional_information/02_gap_dynamics.md"
+      },
+      {
         "slug": "joint_decoding",
-        "title": "从分子噪声到条纹预测",
-        "summary": "用分子采样、噪声协方差和互信息量化定位精度，再用固定的野生型解码器预测扰动胚胎的 pair-rule 条纹。",
+        "title": "带噪声的分子读数能把位置说得多准？",
+        "summary": "用分子采样、局部斜率和噪声协方差推导位置误差，再用互信息量化整个前后轴分析区间的可辨认性。",
         "kind": "正文与补充推导",
-        "source": "positional_information/02_joint_decoding.md"
+        "source": "positional_information/03_joint_decoding.md"
+      },
+      {
+        "slug": "optimal_decoding",
+        "title": "最优解码能预测扰动后的条纹吗？",
+        "summary": "用贝叶斯后验构造解码图，再用同一套野生型规则预测母源扰动后的条纹变化和正常发育中的条纹移动。",
+        "kind": "正文与推导",
+        "source": "positional_information/04_optimal_decoding.md"
+      },
+      {
+        "slug": "temporal_coding",
+        "title": "正在移动的条纹需要读出表达历史吗？",
+        "summary": "对读 Clark 的动力学模型、Lim 的活体成像和 Huang 的时间扰动，比较当前状态与输入历史对下游的预测。",
+        "kind": "正文与推导",
+        "source": "positional_information/05_temporal_coding.md"
       },
       {
         "slug": "network_optimization",
-        "title": "位置还编码在表达历史和邻域里吗？",
-        "summary": "比较瞬时状态与表达历史的预测，区分单核绝对位置和集体空间顺序，再讨论邻域解码与受限的编码网络优化。",
+        "title": "位置的信息还藏在邻域里吗？",
+        "summary": "比较单核绝对误差和集体空间顺序，检验邻域表达能提供多少增量信息，再看受限的编码网络怎样分配精度。",
         "kind": "正文与补充推导",
-        "source": "positional_information/03_network_optimization.md"
+        "source": "positional_information/06_network_optimization.md"
       }
     ]
   },

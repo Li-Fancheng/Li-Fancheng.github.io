@@ -1,17 +1,17 @@
 ---
-title: "从分子噪声到条纹预测"
-subtitle: "从 Gregor 的感知极限和 Dubuis 的联合编码，到 Petkova 的最优解码检验"
+title: "带噪声的分子读数能把位置说得多准？"
+subtitle: "2007–2013 · 从 Bicoid 感知极限到四种 gap 蛋白的联合编码"
 date: "2026-10-17"
 lastmod: "2026-12-10"
-summary: "用分子采样、噪声协方差和互信息量化定位精度，再用固定的野生型解码器预测扰动胚胎的 pair-rule 条纹。"
+summary: "用分子采样、局部斜率和噪声协方差推导位置误差，再用互信息量化整个前后轴分析区间的可辨认性。"
 layout: "qbio-part"
 qbio_topic: "positional_information"
 qbio_part: "joint_decoding"
-weight: 2
+weight: 3
 math: true
 toc: true
 tags: ["位置信息", "基因调控", "统计物理"]
 article_class: "positional-information-note"
 ---
 
-{{% qbio-note "positional_information/02_joint_decoding.md" %}}
+{{% qbio-note "positional_information/03_joint_decoding.md" %}}

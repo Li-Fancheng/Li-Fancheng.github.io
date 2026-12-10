@@ -79,5 +79,22 @@
   "stochastic_dynamics/figures/12_gaussian_density_and_circulation": {"width": 920, "kind": "model"},
   "microbial_range_expansion/figures/01_fisher_kpp_front": {"width": 820, "kind": "model"},
   "microbial_range_expansion/figures/menon_korolev_boundary": {"width": 840, "kind": "model"},
-  "microbial_range_expansion/figures/02_equal_time_geometry": {"width": 820, "kind": "model"}
+  "microbial_range_expansion/figures/02_equal_time_geometry": {"width": 820, "kind": "model"},
+  "microbial_range_expansion/figures/borer_2020_fig02": {"width": 565, "kind": "paper"},
+  "microbial_range_expansion/figures/borer_2020_fig03": {"width": 860, "kind": "paper"},
+  "microbial_range_expansion/figures/gandhi_2016_fig02": {"width": 805, "kind": "paper"},
+  "microbial_range_expansion/figures/gandhi_2016_fig05": {"width": 796, "kind": "paper"},
+  "microbial_range_expansion/figures/giometto_2018_fig01": {"width": 793, "kind": "paper"},
+  "microbial_range_expansion/figures/giometto_2018_fig04": {"width": 793, "kind": "paper"},
+  "microbial_range_expansion/figures/hallatschek_2007_fig01": {"width": 610, "kind": "paper"},
+  "microbial_range_expansion/figures/hallatschek_2007_fig02": {"width": 630, "kind": "paper"},
+  "microbial_range_expansion/figures/hallatschek_2007_fig03": {"width": 470, "kind": "paper"},
+  "microbial_range_expansion/figures/korolev_2013_fig03": {"width": 920, "kind": "paper"},
+  "microbial_range_expansion/figures/menon_2015_slide09": {"width": 815, "kind": "paper"},
+  "microbial_range_expansion/figures/menon_2015_slide15": {"width": 865, "kind": "paper"},
+  "microbial_range_expansion/figures/menon_2015_slide21": {"width": 855, "kind": "paper"},
+  "microbial_range_expansion/figures/muller_2014_fig02": {"width": 796, "kind": "paper"},
+  "microbial_range_expansion/figures/muller_2014_fig04": {"width": 920, "kind": "paper"},
+  "microbial_range_expansion/figures/perez_2025_fig03": {"width": 755, "kind": "paper"},
+  "microbial_range_expansion/figures/perez_2025_fig08": {"width": 865, "kind": "paper"}
 }

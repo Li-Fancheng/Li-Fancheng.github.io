@@ -1,0 +1,193 @@
+[
+  {
+    "file": "figures/borer_2020_fig02.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-020-01409-y/MediaObjects/42003_2020_1409_Fig2_HTML.png",
+    "figure_url": "https://www.nature.com/articles/s42003-020-01409-y/figures/2",
+    "article_doi": "10.1038/s42003-020-01409-y",
+    "figure": "2",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "c0698a31f3b65ec876f604fba7efaf8562acb5e5201d6e3fc3584846c18811ac"
+  },
+  {
+    "file": "figures/borer_2020_fig03.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-020-01409-y/MediaObjects/42003_2020_1409_Fig3_HTML.png",
+    "figure_url": "https://www.nature.com/articles/s42003-020-01409-y/figures/3",
+    "article_doi": "10.1038/s42003-020-01409-y",
+    "figure": "3",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "f08989e756def30f7d7c86cf11668b8c6a325aef84c77c2574cb8d98188dea7a"
+  },
+  {
+    "file": "figures/gandhi_2016_fig02.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/81b1/4922184/7d19b6861a62/pnas.1521056113fig02.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922184/figure/fig02/",
+    "article_doi": "10.1073/pnas.1521056113",
+    "figure": "2",
+    "rights_url": "https://www.pnas.org/about/rights-permissions",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "d1943ca509ee0c871e7347598cb5778ecd37024486eea518e10b1b5c2ef1d1a0"
+  },
+  {
+    "file": "figures/gandhi_2016_fig05.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/81b1/4922184/5a93d559c1c1/pnas.1521056113fig05.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922184/figure/fig05/",
+    "article_doi": "10.1073/pnas.1521056113",
+    "figure": "5",
+    "rights_url": "https://www.pnas.org/about/rights-permissions",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "7ea1d2416233a1863871151ad9d934cf4be5be29deca0bfebcba67283165357e"
+  },
+  {
+    "file": "figures/giometto_2018_fig01.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e61d/6233111/04a39e6bd94e/pnas.1809587115fig01.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/figure/fig01/",
+    "article_doi": "10.1073/pnas.1809587115",
+    "figure": "1",
+    "rights_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "3730c99c56d2c58ddfc2e40adf644f9d5f942896d9af4f2347d171fa2d82e2f7"
+  },
+  {
+    "file": "figures/giometto_2018_fig04.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e61d/6233111/a07271859f84/pnas.1809587115fig04.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/figure/fig04/",
+    "article_doi": "10.1073/pnas.1809587115",
+    "figure": "4",
+    "rights_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "020ab9133ca138221478217b200f239547542d32252a9fb39e8dd0ce7d994499"
+  },
+  {
+    "file": "figures/hallatschek_2007_fig01.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ea4/2148399/6d022d2491a0/zpq0490786250001.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2148399/figure/F1/",
+    "article_doi": "10.1073/pnas.0710150104",
+    "figure": "1",
+    "rights_url": "https://www.pnas.org/about/rights-permissions",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "56f1a64729cdd7911b5985c14190e31941dc91849786f628e0b08e29232746fd"
+  },
+  {
+    "file": "figures/hallatschek_2007_fig02.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ea4/2148399/953c60f3ec03/zpq0490786250002.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2148399/figure/F2/",
+    "article_doi": "10.1073/pnas.0710150104",
+    "figure": "2",
+    "rights_url": "https://www.pnas.org/about/rights-permissions",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "e0126e5d22e7db3cb91c2988838453c45dba0dd839df027192f6113da3a62432"
+  },
+  {
+    "file": "figures/hallatschek_2007_fig03.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ea4/2148399/429ef881e4df/zpq0490786250003.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2148399/figure/F3/",
+    "article_doi": "10.1073/pnas.0710150104",
+    "figure": "3",
+    "rights_url": "https://www.pnas.org/about/rights-permissions",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "14fe2926171a64e9d6bc1a5fc9e7d83f892c8cb3f760cf21012dd6f17b7991d4"
+  },
+  {
+    "file": "figures/korolev_2013_fig03.png",
+    "image_url": "https://journals.plos.org/ploscompbiol/article/figure/image?size=large&id=10.1371/journal.pcbi.1002994.g003",
+    "figure_url": "https://journals.plos.org/ploscompbiol/article/figure?id=10.1371/journal.pcbi.1002994.g003",
+    "article_doi": "10.1371/journal.pcbi.1002994",
+    "figure": "3",
+    "rights_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002994",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "b90aa756b637f1bca671c4f82b99daa4c3dd7f0b27dbe7e873b2b18efe2f1b6f"
+  },
+  {
+    "file": "figures/menon_2015_slide09.png",
+    "source_pdf_url": "https://f1000research-files.f1000.com/posters/docs/f1000research-103657.pdf",
+    "article_doi": "10.7490/f1000research.1110652.1",
+    "source_pdf_page": 9,
+    "rights_url": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "Full author slide rasterized at 144 DPI.",
+    "retrieved_on": "2026-12-10",
+    "sha256": "257c9595d127baebfb7c93683e19ed3dea6ced02777357a182c033eb3566340c"
+  },
+  {
+    "file": "figures/menon_2015_slide15.png",
+    "source_pdf_url": "https://f1000research-files.f1000.com/posters/docs/f1000research-103657.pdf",
+    "article_doi": "10.7490/f1000research.1110652.1",
+    "source_pdf_page": 15,
+    "rights_url": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "Full author slide rasterized at 144 DPI.",
+    "retrieved_on": "2026-12-10",
+    "sha256": "7eff6c563040cac616e5d6872d1453e71dcb584af31ce641d6792960011fe799"
+  },
+  {
+    "file": "figures/menon_2015_slide21.png",
+    "source_pdf_url": "https://f1000research-files.f1000.com/posters/docs/f1000research-103657.pdf",
+    "article_doi": "10.7490/f1000research.1110652.1",
+    "source_pdf_page": 21,
+    "rights_url": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "Full author slide rasterized at 144 DPI.",
+    "retrieved_on": "2026-12-10",
+    "sha256": "72e97415505c7b4a00650142f98a3b994ba6c27cb2f16f1b32f047d427aa10f9"
+  },
+  {
+    "file": "figures/muller_2014_fig02.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2a5b/3903240/7258080de7ea/pnas.1313285111fig02.jpg",
+    "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3903240/figure/fig02/",
+    "article_doi": "10.1073/pnas.1313285111",
+    "figure": "2",
+    "rights_url": "https://www.pnas.org/about/rights-permissions",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "68ae44749e565e000aec8a7c3742e6b8b02c5d30f6590af3687587301565a039"
+  },
+  {
+    "file": "figures/muller_2014_fig04.png",
+    "source_pdf_url": "https://arxiv.org/pdf/1402.5984",
+    "source_pdf_page": 7,
+    "article_doi": "10.1073/pnas.1313285111",
+    "figure": "4 (author preprint)",
+    "rights_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "modification": "Complete figure rasterized with Poppler at 230 DPI. Removed surrounding page whitespace and caption. All panels and labels are intact.",
+    "extraction_pixels": {
+      "dpi": 230,
+      "x": 250,
+      "y": 610,
+      "width": 1500,
+      "height": 680
+    },
+    "retrieved_on": "2026-12-10",
+    "sha256": "0140caf6fd6c1f1560be55a4cb6df91f250863ce866d17a2f882a4b59fecb13a"
+  },
+  {
+    "file": "figures/perez_2025_fig03.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41522-025-00719-5/MediaObjects/41522_2025_719_Fig3_HTML.png",
+    "figure_url": "https://www.nature.com/articles/s41522-025-00719-5/figures/3",
+    "article_doi": "10.1038/s41522-025-00719-5",
+    "figure": "3",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "e3996280587d63befd54171e2c4e3cb7a47ea557e01f63ae0870c379faa45138"
+  },
+  {
+    "file": "figures/perez_2025_fig08.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41522-025-00719-5/MediaObjects/41522_2025_719_Fig8_HTML.png",
+    "figure_url": "https://www.nature.com/articles/s41522-025-00719-5/figures/8",
+    "article_doi": "10.1038/s41522-025-00719-5",
+    "figure": "8",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "none",
+    "retrieved_on": "2026-12-10",
+    "sha256": "528de1d3ff69bb0cf3f2d63b262bd07f49f1c611050648db5c6f0e2fe91e5005"
+  }
+]

@@ -1,17 +1,17 @@
 ---
-title: "位置还编码在表达历史和邻域里吗？"
-subtitle: "从移动的 pair-rule 条纹到历史依赖、空间关联与编码网络优化"
+title: "位置的信息还藏在邻域里吗？"
+subtitle: "2024–2026 · 空间关联、邻域解码与编码网络优化"
 date: "2026-10-17"
 lastmod: "2026-12-10"
-summary: "比较瞬时状态与表达历史的预测，区分单核绝对位置和集体空间顺序，再讨论邻域解码与受限的编码网络优化。"
+summary: "比较单核绝对误差和集体空间顺序，检验邻域表达能提供多少增量信息，再看受限的编码网络怎样分配精度。"
 layout: "qbio-part"
 qbio_topic: "positional_information"
 qbio_part: "network_optimization"
-weight: 3
+weight: 6
 math: true
 toc: true
 tags: ["位置信息", "基因调控", "统计物理"]
 article_class: "positional-information-note"
 ---
 
-{{% qbio-note "positional_information/03_network_optimization.md" %}}
+{{% qbio-note "positional_information/06_network_optimization.md" %}}
