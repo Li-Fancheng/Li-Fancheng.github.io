@@ -141,49 +141,49 @@
     "parts": [
       {
         "slug": "fisher_kpp",
-        "title": "序幕——Fisher–KPP 方程",
-        "summary": "从沿海岸线传播的有利基因出发，建立反应扩散方程，从前沿波尾和热核读出速度选择。",
+        "title": "Fisher–KPP 方程",
+        "summary": "由局部增长和短程迁移推导反应扩散方程，再用波尾与热核计算局部接种的传播速度。",
         "kind": "正文与推导",
         "main_reading_minutes": 11,
         "source": "microbial_range_expansion/01_fisher_kpp.md"
       },
       {
         "slug": "frontier",
-        "title": "第一幕——统计物理学家走进培养皿",
-        "summary": "双色菌落显露出创始者涨落。踏脚石模型和等时几何把一条活跃边缘变成可计算的扇区。",
+        "title": "扩张前沿的漂变与扇区",
+        "summary": "荧光标记的空间分离、前沿踏脚石模型与等时扇区几何。",
         "kind": "2007–2012",
         "main_reading_minutes": 10,
         "source": "microbial_range_expansion/02_frontier.md"
       },
       {
         "slug": "ecology",
-        "title": "第二幕——前沿上的细胞开始互相供养",
-        "summary": "从交叉供养酵母的色块出发，看频率依赖选择、人口密度与代谢物扩散怎样重写前沿竞争。",
+        "title": "互利作用与扩张前沿的生态动力学",
+        "summary": "频率依赖选择、扩散介导的非局部互利、总密度波与组成波的分离。",
         "kind": "2011–2015",
         "main_reading_minutes": 11,
         "source": "microbial_range_expansion/03_ecology.md"
       },
       {
         "slug": "mechanics_and_shape",
-        "title": "第三幕 A——菌落内部的生长与机械输运",
-        "summary": "从细胞接触推挤到压力场和多物种生物膜，追踪局部生长怎样变成材料位移。",
+        "title": "菌落生长与机械输运",
+        "summary": "细胞分裂和接触推挤、连续压力场与生物膜的深度输运。",
         "kind": "生长力学",
         "main_reading_minutes": 10,
         "source": "microbial_range_expansion/04_bulk_growth.md"
       },
       {
         "slug": "interface_dynamics",
-        "title": "第三幕 B——前沿形态与谱系动力学",
-        "summary": "研究局部法线怎样带动谱系，并用 KPZ–Fisher 耦合区分径向推进与横向竞争。",
+        "title": "前沿形态与谱系动力学",
+        "summary": "局部法线、几何横移与 KPZ–Fisher 方程中的前沿竞争。",
         "kind": "界面统计物理",
         "main_reading_minutes": 9,
         "source": "microbial_range_expansion/05_interface_dynamics.md"
       },
       {
         "slug": "epilogue",
-        "title": "尾声——从营养输运到空间组织",
-        "summary": "用一段双色前沿串起营养、局部增殖、材料运动与谱系，再并排比较各模型的取舍。",
-        "kind": "尾声与反思",
+        "title": "营养输运、材料位移与谱系",
+        "summary": "营养、局部分裂、材料位移、前沿轮廓和谱系的同步观测。",
+        "kind": "研究问题",
         "main_reading_minutes": 5,
         "source": "microbial_range_expansion/06_epilogue.md"
       }

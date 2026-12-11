@@ -1,8 +1,8 @@
 ---
-title: "第一幕——统计物理学家走进培养皿"
-subtitle: "2007–2012 · 从双色菌落到随机谱系与等时几何"
+title: "扩张前沿的漂变与扇区"
+subtitle: "2007–2012 · 有效前沿种群、边界游走与等时几何"
 date: 2026-12-10
-summary: "双色菌落显露出创始者涨落。踏脚石模型和等时几何把一条活跃边缘变成可计算的扇区。"
+summary: "荧光标记的空间分离、前沿踏脚石模型与等时扇区几何。"
 layout: qbio-part
 qbio_topic: microbial_range_expansion
 qbio_part: frontier

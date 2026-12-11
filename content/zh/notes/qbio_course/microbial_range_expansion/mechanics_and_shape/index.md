@@ -1,8 +1,8 @@
 ---
-title: "第三幕 A——菌落内部的生长与机械输运"
-subtitle: "从细胞分裂、体积守恒到压力驱动的集体运动"
+title: "菌落生长与机械输运"
+subtitle: "细胞接触、连续压力与生物膜深度模型"
 date: 2026-12-10
-summary: "从细胞接触推挤到压力场和多物种生物膜，追踪局部生长怎样变成材料位移。"
+summary: "细胞分裂和接触推挤、连续压力场与生物膜的深度输运。"
 layout: qbio-part
 qbio_topic: microbial_range_expansion
 qbio_part: mechanics_and_shape

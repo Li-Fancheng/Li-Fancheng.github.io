@@ -1,8 +1,8 @@
 ---
-title: "第三幕 B——前沿形态与谱系动力学"
-subtitle: "从粗糙界面到 KPZ–Fisher 耦合"
+title: "前沿形态与谱系动力学"
+subtitle: "粗糙界面、KPZ–Fisher 耦合与 Cole–Hopf 变换"
 date: 2026-12-11
-summary: "研究局部法线怎样带动谱系，并用 KPZ–Fisher 耦合区分径向推进与横向竞争。"
+summary: "局部法线、几何横移与 KPZ–Fisher 方程中的前沿竞争。"
 layout: qbio-part
 qbio_topic: microbial_range_expansion
 qbio_part: interface_dynamics
