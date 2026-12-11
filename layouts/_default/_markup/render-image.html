@@ -148,6 +148,12 @@
 
 <figure {{ with $fig_class }}class="{{.}}"{{end}} {{ with $id }}id="figure-{{ . }}"{{ end }}
   {{ if $note_figure }}style="--note-figure-width: {{ $note_policy.width }}px" data-figure-kind="{{ $note_policy.kind }}"{{ end }}>
+  {{ with $note_policy.evidence }}
+    <div class="qbio-figure-meta">
+      {{ range . }}<span class="qbio-figure-label">{{ . }}</span>{{ end }}
+      {{ with $note_policy.coordinate_note }}<span class="qbio-figure-coordinate">{{ . }}</span>{{ end }}
+    </div>
+  {{ end }}
   <div class="flex justify-center	">
     <div class="w-100" {{ with $max_width }}style="max-width: {{.}}"{{end}}>
       {{ if $note_figure }}

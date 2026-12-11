@@ -5,6 +5,14 @@
 
 ## 表达域的移动可以用局部变化解释 {#dynamic-patterning}
 
+### 怎样读这张图 {#read-gap-time-series}
+
+![A 至 D 为核周期 14 中分期测得的 Hb、Kr、Kni、Gt 蛋白表达剖面；E 为从八个阶段的平均剖面提取的 Kr 后缘。](figures/20_observed_gap_dynamics.svg)
+
+研究者在不同发育时段固定野生型胚胎，用抗体荧光测蛋白，再把前后轴配准到统一位置。A–D 用四种颜色显示四个时段的平均剖面。时间沿用发表数据的记法，从核周期 13 开始计分钟；图中所有曲线采自核周期 14A。纵轴保留数据表的相对荧光单位。
+
+从 B 开始，先找到每条 Kr 曲线的峰，再从峰往后找浓度下降到该时段峰值一半的交点。彩点是用相邻采样位置线性插值得到的交点。把八个时段的交点按时间连起来，得到 E 中的 $b(t)$。早期约在 $0.632L$，晚期约在 $0.575L$。中间的局部回摆提醒我们，平均趋势有方向，逐个时间点未必单调。这里用的是从不同时段的平均剖面提取的边界。要估计边界的跨胚胎散布，须先在每枚胚胎上单独测边界，再求标准差。 [Perkins 等，2006，方法](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0020051#sec4) · [FlyEx 分期数据 Dataset S1](https://doi.org/10.1371/journal.pcbi.0020051.sd007) · [本图使用的四列蛋白剖面 CSV](figures/perkins_2006_gap_profiles.csv)
+
 ### 从静态映射到交叉调控 {#domain-shifts}
 
 固定梯度与固定阈值给出一个固定交点。这个模型适合解释[第一篇](01_gradient.md#threshold-variability)中初始边界的指定和剂量改变的方向，但一组固定条件推不出一连串随时间变化的 $b(t)$。时间变化可能来自母源输入，也可能来自下游状态本身。Jaeger 等在拟合的网络里找到一种具体机制：**非对称交叉抑制**。在后部相邻的表达域中，较靠后的蛋白对前一表达域基因的抑制可以更强。以 Kr 和 Kni 为例，局部逐渐积累的 Kni 压低 Kr。各位置依次进入这个过程，边界便系统性地向前移动。 [Jaeger 等，2004](https://pubmed.ncbi.nlm.nih.gov/15254541/) · [Manu 等，2009，图 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC2646127/#pcbi-1000303-g006)

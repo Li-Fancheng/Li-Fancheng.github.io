@@ -196,5 +196,18 @@
     "sha256": "f2eb56d1ea4421e6bb378c952d21a7ed3172d524767b737d0840df3c3fc03dc1",
     "rights": "© 2026 Erez, Friedman and Nitzan. CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/durrieu_2018_fig02c.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.15252%2Fmsb.20188355/MediaObjects/44320_2018_BFMSB188355_Fig2_HTML.png",
+    "article_url": "https://link.springer.com/article/10.15252/msb.20188355/figures/2",
+    "article_doi": "10.15252/msb.20188355",
+    "figure": "2C(i)",
+    "retrieved_on": "2026-12-11",
+    "modification": "Cropped panel C(i), no image retouching. Source pixel box (left=0, top=342, right=700, bottom=1170).",
+    "source_sha256": "db1a0ac5834651649813d8ca767d5a93bcd10327fd4a978fddb171ba52898e09",
+    "sha256": "25bdccac67c53c363a12cbb2d5f71a8b3704bdefe8c909d17b6999824584295d",
+    "rights": "© 2018 The Authors. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
 ]
