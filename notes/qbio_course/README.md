@@ -12,7 +12,7 @@
 
 上面的链接是各主题的源文件目录；编号为 `01_`、`02_` 等的 Markdown 文件是各篇正文，图片与源文件放在同一主题目录。位置编码从七个问题展开，从母源梯度到有噪声的解码，再到表达历史与空间关联。随机动力学主题按三篇独立编号。各篇围绕具体的生长、刺激和测量情景，说明模型为什么这样建立、结果怎样理解，以及哪些实验可以区分不同解释。
 
-延伸专题 The statistical physics of microbial range expansion 依次阅读[序幕](microbial_range_expansion/01_fisher_kpp.md)、[第一幕](microbial_range_expansion/02_frontier.md)、[第二幕](microbial_range_expansion/03_ecology.md)、[第三幕](microbial_range_expansion/04_mechanics_and_shape.md)和[尾声](microbial_range_expansion/05_epilogue.md)。
+延伸专题 The statistical physics of microbial range expansion 依次阅读[序幕](microbial_range_expansion/01_fisher_kpp.md)、[第一幕](microbial_range_expansion/02_frontier.md)、[第二幕](microbial_range_expansion/03_ecology.md)、[生长力学](microbial_range_expansion/04_bulk_growth.md)、[前沿形态](microbial_range_expansion/05_interface_dynamics.md)和[理论综合](microbial_range_expansion/06_epilogue.md)。
 
 [Menon–Korolev 模型](microbial_range_expansion/menon_korolev.md)是该专题的扩展笔记，讨论交叉供养与空间失混。
 

@@ -236,14 +236,14 @@ def pressure():
     fig,axs=plt.subplots(2,2,figsize=(9.5,6.5),layout="constrained")
     a,b,c,d=axs.flat
     for ax,field,color,title in [(a,g,"YlGn","(a) Growth source"),(b,p,"Blues","(b) Shared pressure")]:
-        ax.pcolormesh(ss,rr,field,cmap=color,shading="nearest")
+        ax.pcolormesh(ss,rr,field,cmap=color,shading="nearest",rasterized=True)
         ax.axhline(start,color=GRAY,ls="--",lw=1)
         ax.axhline(1,color=INK,lw=1.1)
         ax.set(xlim=(-2.5,2.45),ylim=(0,1.17),xlabel=r"$s$",ylabel=r"$r$")
         ax.set_title(title,loc="left")
     a.text(0,.78,"Slow lineage",ha="center",color=INK)
-    a.annotate("",(-1.9,1),(-1.9,start),arrowprops={"arrowstyle":"<->","color":INK})
-    a.text(-2.02,.80,r"$\delta$",ha="right",va="center")
+    a.annotate("",(-1.9,.985),(-1.9,start+.015),arrowprops={"arrowstyle":"<->","color":"white"})
+    a.text(-2.02,.80,r"$\delta$",ha="right",va="center",color="white")
     b.text(1.78,1.075,r"$p=0$",ha="center")
     c.axvspan(-.48,.48,color=ORANGE_FILL)
     c.axhline(1,color=INK,lw=1.25)
@@ -307,6 +307,7 @@ def shape():
     arrow(edge,(x0,y0),(end[0],y0),r"$u_s$",(x0-.60,y0-.4),ORANGE)
     edge.plot([x0-.38,x0+.8],[y0-.38*slope,y0+.8*slope],ls="--",color=GRAY,lw=1)
     edge.text(4.38,3.24,r"slope $h_s$",color=GRAY)
+    edge.text(6.0,4.09,r"high $f(s,t)$",color=ORANGE)
     arrow(edge,(.6,.75),(.6,2.28),r"$h$",(.30,1.86),GREEN)
     arrow(edge,(.8,.69),(9.31,.69),r"$s$",(9.56,.69),INK)
 
