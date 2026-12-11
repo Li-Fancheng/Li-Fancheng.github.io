@@ -22,6 +22,16 @@
     "sha256": "f08989e756def30f7d7c86cf11668b8c6a325aef84c77c2574cb8d98188dea7a"
   },
   {
+    "file": "figures/borer_2020_fluorescence.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-020-01409-y/MediaObjects/42003_2020_1409_Fig1_HTML.png",
+    "article_doi": "10.1038/s42003-020-01409-y",
+    "figure": "Figure 1b",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "Cropped to the cited panels. Original data, axes and scale retained.",
+    "retrieved_on": "2026-12-11",
+    "sha256": "c4e0971adc9279631b0fdd6aff4e90cad467c8a7060cdbbc40cd03a632929c61"
+  },
+  {
     "file": "figures/gandhi_2016_fig02.jpg",
     "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/81b1/4922184/7d19b6861a62/pnas.1521056113fig02.jpg",
     "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922184/figure/fig02/",
@@ -189,5 +199,25 @@
     "modification": "none",
     "retrieved_on": "2026-12-10",
     "sha256": "528de1d3ff69bb0cf3f2d63b262bd07f49f1c611050648db5c6f0e2fe91e5005"
+  },
+  {
+    "file": "figures/warren_2019_section.png",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4165/6411370/00855a0af64a/elife-41093-fig1.jpg",
+    "article_doi": "10.7554/eLife.41093",
+    "figure": "Figure 1G",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "Cropped to the cited panels. Original data, axes and scale retained.",
+    "retrieved_on": "2026-12-11",
+    "sha256": "b1774ed2a2aae6511771f74271cac51bdbc25decbac5be34fcf50e3e5572143b"
+  },
+  {
+    "file": "figures/warren_2019_top.png",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4165/6411370/00855a0af64a/elife-41093-fig1.jpg",
+    "article_doi": "10.7554/eLife.41093",
+    "figure": "Figure 1A–E",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "Cropped to the cited panels. Original data, axes and scale retained.",
+    "retrieved_on": "2026-12-11",
+    "sha256": "b32346a62c55515bfb693fffe3bdb6edefda1414b361800bc80d3c200a5fa3b6"
   }
 ]

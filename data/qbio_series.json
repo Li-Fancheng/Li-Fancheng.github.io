@@ -66,11 +66,18 @@
         "source": "positional_information/05_temporal_coding.md"
       },
       {
-        "slug": "network_optimization",
+        "slug": "spatial_coding",
         "title": "位置的信息还藏在邻域里吗？",
-        "summary": "比较单核绝对误差和集体空间顺序，检验邻域表达能提供多少增量信息，再看受限的编码网络怎样分配精度。",
+        "summary": "从条纹位置误差的空间相关出发，区分集体顺序的可靠性与邻域读数对单核解码的增益。",
+        "kind": "正文与推导",
+        "source": "positional_information/06_spatial_coding.md"
+      },
+      {
+        "slug": "network_optimization",
+        "title": "为什么果蝇用这套 gap 基因网络编码位置？",
+        "summary": "在分子预算、发育时序与噪声约束下优化 gap 网络，比较最大化绝对位置信息和降低分节错误这两个目标。",
         "kind": "正文与补充推导",
-        "source": "positional_information/06_network_optimization.md"
+        "source": "positional_information/07_network_optimization.md"
       }
     ]
   },
@@ -155,17 +162,24 @@
       },
       {
         "slug": "mechanics_and_shape",
-        "title": "第三幕——菌落内部和前沿形状回到方程",
-        "summary": "沿着生长推挤与界面粗糙化两条路线，追问扩张速度如何产生、形状如何反过来挑选谱系。",
-        "kind": "2013–2026",
-        "source": "microbial_range_expansion/04_mechanics_and_shape.md"
+        "title": "第三幕 A——菌落内部的生长与机械输运",
+        "summary": "从细胞接触推挤到压力场和多物种生物膜，追踪局部生长怎样变成材料位移。",
+        "kind": "生长力学",
+        "source": "microbial_range_expansion/04_bulk_growth.md"
+      },
+      {
+        "slug": "interface_dynamics",
+        "title": "第三幕 B——前沿形态与谱系动力学",
+        "summary": "研究局部法线怎样带动谱系，并用 KPZ–Fisher 耦合区分径向推进与横向竞争。",
+        "kind": "界面统计物理",
+        "source": "microbial_range_expansion/05_interface_dynamics.md"
       },
       {
         "slug": "epilogue",
-        "title": "尾声——在营养、位移和谱系相遇的地方",
-        "summary": "提出我的研究切口，并附物理工具迁移图与生物膜双线史。",
+        "title": "尾声——从营养输运到空间组织",
+        "summary": "用一段双色前沿串起营养、局部增殖、材料运动与谱系，再并排比较各模型的取舍。",
         "kind": "尾声与反思",
-        "source": "microbial_range_expansion/05_epilogue.md"
+        "source": "microbial_range_expansion/06_epilogue.md"
       }
     ]
   },

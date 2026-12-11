@@ -1,4 +1,4 @@
-# 尾声——在营养、位移和谱系相遇的地方
+# 尾声——从营养输运到空间组织
 ## 研究切口、物理工具的迁移与生物膜双线史
 
 ## 我想跟踪同一段边缘 {#research-position}
@@ -25,8 +25,8 @@ A 的普通双色示意与逐谱系着色回答的是不同问题。同一物种
 | 踏脚石、选民模型与一维畴粗化 → [前沿谱系](02_frontier.md#front-as-history) | 沿边缘的比例、迁移与有限抽样 | 局部异质性、边界游走与合并 |
 | 惠更斯构造与等时几何 → [竞争扇区](02_frontier.md#equal-time-optics) | 两种有效法向速度和它们相遇的边界 | 横向速度、扇区开角、对数螺旋 |
 | 快变量消去与 Green 函数 → [代谢物介导的选择](03_ecology.md#metabolite-kernel) | 浓度传播长度，以及嵌入其中的窄混合带 | 适合度斜率、失混阈值 |
-| 质量守恒、Darcy 型运动与泊松方程 → [生长推挤](04_mechanics_and_shape.md#giometto-pressure) | 活跃生长区、压力与生物量位移 | 位移相关性、慢株留在边缘的时间 |
-| KPZ 表面生长与 Cole–Hopf 变换 → [形态和竞争的反馈](04_mechanics_and_shape.md#coupled-height-frequency) | 前沿高度、局部斜率和菌株比例 | 凸起或凹陷、谱系横移、侵入速度 |
+| 质量守恒、Darcy 型运动与泊松方程 → [生长推挤](04_bulk_growth.md#giometto-pressure) | 活跃生长区、压力与生物量位移 | 位移相关性、慢株留在边缘的时间 |
+| KPZ 表面生长与 Cole–Hopf 变换 → [形态和竞争的反馈](05_interface_dynamics.md#coupled-height-frequency) | 前沿高度、局部斜率和菌株比例 | 凸起或凹陷、谱系横移、侵入速度 |
 
 ## 双线错位史 {#two-traditions}
 

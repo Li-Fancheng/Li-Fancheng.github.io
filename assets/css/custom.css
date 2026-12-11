@@ -97,3 +97,19 @@
   min-width: 64rem;
   max-width: none;
 }
+
+.microbial-observations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.25rem;
+}
+.cell-cycle-article .microbial-observations figure { width: 100%; margin: 0; }
+.cell-cycle-article .microbial-observations img {
+  display: block;
+  width: 100%;
+  height: 10.5rem;
+  object-fit: contain;
+  background: white;
+  border-radius: .25rem;
+}

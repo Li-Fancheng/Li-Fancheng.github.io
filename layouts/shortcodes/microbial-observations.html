@@ -1,0 +1,16 @@
+{{- $images := slice
+  (dict "file" "warren_2019_top.png" "alt" "五个时刻的大肠杆菌菌落俯视图，标尺 100 微米" "title" "俯视 · 扩张到哪里" "description" "轮廓、半径和推进速度。" "credit" "Warren 等（2019），Fig. 1A–E" "url" "https://doi.org/10.7554/eLife.41093#fig1")
+  (dict "file" "borer_2020_fluorescence.png" "alt" "两种荧光标记形成红黄扇区，左实验、右模型，标尺 1 毫米" "title" "荧光 · 谁到了那里" "description" "两种标记沿边缘留下的扇区。左为实验，右为模拟。" "credit" "Borer 等（2020），Fig. 1b" "url" "https://www.nature.com/articles/s42003-020-01409-y/figures/1")
+  (dict "file" "warren_2019_section.png" "alt" "四个时刻的菌落高度截面，横纵坐标单位均为微米" "title" "剖面 · 内部怎样长高" "description" "高度与深度提供寻找活动层的坐标。" "credit" "Warren 等（2019），Fig. 1G" "url" "https://doi.org/10.7554/eLife.41093#fig1")
+-}}
+<div class="microbial-observations">
+  {{- range $images }}
+  {{- $image := resources.Get (printf "notes/qbio_course/microbial_range_expansion/figures/%s" .file) }}
+  <figure>
+    <a class="qbio-figure-link" href="{{ $image.RelPermalink }}">
+      <img src="{{ $image.RelPermalink }}" alt="{{ .alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+    </a>
+    <figcaption><strong>{{ .title }}</strong><br>{{ .description }}<br><a href="{{ .url }}">{{ .credit }}</a>，裁取面板，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+  </figure>
+  {{- end }}
+</div>

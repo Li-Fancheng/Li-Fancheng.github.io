@@ -120,5 +120,81 @@
     "modification": "none",
     "rights": "© 2025 the Author(s). Published by PNAS. CC BY-NC-ND 4.0. Figure reproduced unchanged.",
     "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "file": "figures/driever_1988_fig06.png",
+    "article_url": "https://pubmed.ncbi.nlm.nih.gov/3383245/",
+    "article_doi": "10.1016/0092-8674(88)90183-3",
+    "source_pdf_url": "https://www.bio.mpg.de/190027/43_Driever_Nu_sslein-Volhard_1988b_Cell_54.pdf",
+    "source_pdf_sha256": "fb30fa68301cf102b3f8da1eeba862ca9e51ccd4295fefd30a23d13389f754ed",
+    "source_pdf_page": 8,
+    "figure": "6",
+    "retrieved_on": "2026-12-11",
+    "modification": "Complete figure artwork rendered with pdftoppm and cropped from the public institutional PDF. Panel labels and plots are unchanged; the caption is described in the text.",
+    "extraction_pixels": {
+      "dpi": 300,
+      "x": 365,
+      "y": 465,
+      "width": 910,
+      "height": 560
+    },
+    "sha256": "7914281cbbbc9ca6689008ea398aa3aebedf2ad3aff6084d6ef045dcbcdd0e21",
+    "rights": "Original publisher and author rights retained; no Creative Commons license asserted."
+  },
+  {
+    "file": "figures/petkova_2019_fig04.png",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6526179/",
+    "article_doi": "10.1016/j.cell.2019.01.007",
+    "source_pdf_url": "https://tglab.princeton.edu/wp-content/uploads/2013/03/Petkovaal_2019.pdf",
+    "source_pdf_sha256": "d6a6c28f9553e381dbfeee9b803b90f38a74fab0d9ad3f18339c229bde5b3abd",
+    "source_pdf_page": 6,
+    "figure": "4",
+    "retrieved_on": "2026-12-11",
+    "modification": "Complete figure artwork rendered with pdftoppm and cropped from the public institutional PDF. Panel labels and plots are unchanged; the caption is described in the text.",
+    "extraction_pixels": {
+      "dpi": 300,
+      "x": 356,
+      "y": 207,
+      "width": 1850,
+      "height": 1515
+    },
+    "sha256": "e01b72542335930743f3067f815ad37100d4f055cca2900600bb333194284d63",
+    "rights": "Original publisher and author rights retained; no Creative Commons license asserted."
+  },
+  {
+    "file": "figures/manu_2009_fig06.png",
+    "image_url": "https://journals.plos.org/plosbiology/article/figure/image?size=large&id=10.1371/journal.pbio.1000049.g006",
+    "article_url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1000049",
+    "article_doi": "10.1371/journal.pbio.1000049",
+    "figure": "6",
+    "retrieved_on": "2026-12-11",
+    "modification": "none",
+    "sha256": "0868cbf9c10627355b9aa184ce1d9f74d3480780693c18c9e14b1813f8afd7cc",
+    "rights": "Manu et al. 2009. Creative Commons Public Domain declaration, as stated by PLOS Biology.",
+    "license_url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1000049"
+  },
+  {
+    "file": "figures/huang_2017_fig03.jpg",
+    "image_url": "https://iiif.elifesciences.org/lax:26258%2Felife-26258-fig3-v2.tif/full/1600,/0/default.jpg",
+    "article_url": "https://elifesciences.org/articles/26258#fig3",
+    "article_doi": "10.7554/eLife.26258",
+    "figure": "3",
+    "retrieved_on": "2026-12-11",
+    "modification": "Publisher-supplied JPEG rendition, unchanged.",
+    "sha256": "14c6483bb07113cd304e38c5354ddc543c2c22e5cfa0ea08fff99fd0606d761d",
+    "rights": "© 2017 Huang et al. CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/erez_2026_fig04.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs44320-026-00211-y/MediaObjects/44320_2026_211_Fig4_HTML.png",
+    "article_url": "https://link.springer.com/article/10.1038/s44320-026-00211-y",
+    "article_doi": "10.1038/s44320-026-00211-y",
+    "figure": "4",
+    "retrieved_on": "2026-12-11",
+    "modification": "none",
+    "sha256": "f2eb56d1ea4421e6bb378c952d21a7ed3172d524767b737d0840df3c3fc03dc1",
+    "rights": "© 2026 Erez, Friedman and Nitzan. CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
 ]
