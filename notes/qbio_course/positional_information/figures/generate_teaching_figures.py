@@ -1,7 +1,7 @@
 """Generate teaching figures for positional information with NumPy and Matplotlib."""
 
 from matplotlib.collections import LineCollection
-from matplotlib.patches import Ellipse
+from matplotlib.patches import Ellipse, FancyBboxPatch
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -259,15 +259,7 @@ def observed_gap_dynamics():
     stages_shown = (0, 2, 5, 7)
     colors = (BLUE, PURPLE, TEAL, ORANGE)
     styles = ("-", "--", "-.", ":")
-    boundary = []
-    for stage in stages:
-        profile = stage[:, 3]
-        half = profile.max() / 2
-        index = np.flatnonzero(
-            (profile[:-1] >= half) & (profile[1:] < half) & (np.arange(x.size - 1) >= profile.argmax())
-        )[0]
-        interval = slice(index, index + 2)
-        boundary.append(np.interp(half, profile[interval][::-1], x[interval][::-1]))
+    boundary = [half_height_edges(x, profile, profile.argmax())[1] for profile in stages[:, :, 3]]
 
     for index, (ax, gene) in enumerate(zip(axes.flat, GENES)):
         for stage_index, color, style in zip(stages_shown, colors, styles):
@@ -297,6 +289,153 @@ def observed_gap_dynamics():
                    ylabel=r"Half-height position $x/L$", ylim=(.558, .649), xticks=(24, 37, 49, 62))
     trajectory.grid(axis="y", alpha=.2)
     save_figure(fig, DIRECTORY, "20_observed_gap_dynamics")
+    plt.close(fig)
+
+
+def half_height_edges(x, profile, peak):
+    """Return the two interpolated crossings nearest the selected domain peak."""
+    half = profile[peak] / 2
+    rising = np.flatnonzero((profile[:-1] < half) & (profile[1:] >= half))
+    falling = np.flatnonzero((profile[:-1] >= half) & (profile[1:] < half))
+    rising, falling = rising[rising < peak], falling[falling >= peak]
+    anterior = posterior = np.nan
+    if rising.size:
+        interval = slice(rising[-1], rising[-1] + 2)
+        anterior = np.interp(half, profile[interval], x[interval])
+    if falling.size:
+        interval = slice(falling[0], falling[0] + 2)
+        posterior = np.interp(half, profile[interval][::-1], x[interval][::-1])
+    return anterior, posterior
+
+
+def gap_boundary_tracks():
+    records = np.loadtxt(DIRECTORY / "perkins_2006_gap_profiles.csv", delimiter=",", skiprows=1)
+    stages = records.reshape(-1, 58, 6)
+    times, x = stages[:, 0, 0], stages[0, :, 1]
+    # Locate the intended local peaks, then look for crossings on the full sampled interval.
+    selections = [
+        (3, .43, .63, 24, "Central Kr", PURPLE),
+        (4, .60, .73, 24, "Posterior Kni", TEAL),
+        (5, .70, .86, 24, "Posterior Gt", ORANGE),
+        (2, .83, .92, 55, "Posterior Hb", BLUE),
+    ]
+    fig, axes = plt.subplots(2, 2, figsize=(9, 6.5), sharex=True, sharey=True, layout="constrained")
+    for label, ax, (column, start, end, first_time, domain, color) in zip("ABCD", axes.flat, selections):
+        indices = np.flatnonzero((x >= start) & (x <= end))
+        selected = times >= first_time
+        edges = np.array([
+            half_height_edges(x, stage[:, column], indices[np.argmax(stage[indices, column])])
+            for stage in stages[selected]
+        ])
+        ax.plot(times[selected], edges[:, 0], "o--", color=color, label="Anterior edge", ms=5)
+        ax.plot(times[selected], edges[:, 1], "s-", color=color, label="Posterior edge", ms=5)
+        ax.set(title=f"{label}  |  {domain}", xlim=(21, 71), ylim=(.40, .97),
+               xticks=(24, 37, 49, 62, 68), yticks=(.4, .5, .6, .7, .8, .9))
+        ax.grid(axis="y", alpha=.16)
+    axes[0, 0].legend(loc="upper left", fontsize=11)
+    fig.supxlabel("Minutes since nc13 began (all samples from nc14A)")
+    fig.supylabel(r"Half-height position $x/L$ (0 anterior, 1 posterior)")
+    save_figure(fig, DIRECTORY, "22_gap_boundary_tracks")
+    plt.close(fig)
+
+
+def repression_swap_tracks(x, times, alpha, beta):
+    offset = .59 - x
+    kr_start = sigmoid(12 * offset)
+    state = np.stack((kr_start, 1 - kr_start))
+    input_kr = .75 + 18 * offset
+    input_kni = .75 - 18 * offset
+
+    def rate(levels):
+        kr, kni = levels
+        production = np.stack((sigmoid(input_kr - alpha * kni), sigmoid(input_kni - beta * kr)))
+        return (production - levels) / 8
+
+    def crossings(levels):
+        kr, kni = levels
+        return np.interp(.5, kr[::-1], x[::-1]), np.interp(.5, kni, x)
+
+    tracks = [crossings(state)]
+    for step in np.diff(times):
+        k1 = rate(state)
+        k2 = rate(state + step * k1 / 2)
+        k3 = rate(state + step * k2 / 2)
+        k4 = rate(state + step * k3)
+        state += step * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+        tracks.append(crossings(state))
+    return np.array(tracks)
+
+
+def gap_repression_swap():
+    x = np.linspace(.43, .75, 401)
+    times = np.linspace(0, 24, 481)
+    fig, (base, swapped) = plt.subplots(1, 2, figsize=(9, 4.1), sharey=True, layout="constrained")
+    for ax, (alpha, beta), panel in [(base, (2, 1), "A"), (swapped, (1, 2), "B")]:
+        tracks = repression_swap_tracks(x, times, alpha, beta)
+        ax.axhline(.59, color=GRAY, ls=":", lw=1.5, label="Initial position")
+        ax.plot(times, tracks[:, 0], color=PURPLE, label="Kr posterior edge")
+        ax.plot(times, tracks[:, 1], color=TEAL, ls="--", label="Kni anterior edge")
+        ax.set(xlabel="Model time (min)", title=rf"{panel}  |  $\alpha={alpha},\ \beta={beta}$",
+               xlim=(0, 24), ylim=(.573, .607), xticks=(0, 8, 16, 24),
+               yticks=(.575, .58, .59, .60, .605))
+        ax.grid(axis="y", alpha=.16)
+    base.set_ylabel(r"Threshold position $x/L$ at expression 0.5")
+    base.legend(loc="upper right", fontsize=10)
+    save_figure(fig, DIRECTORY, "23_gap_repression_swap")
+    plt.close(fig)
+
+
+def lim_stripe_tracks():
+    # Approximate peak offsets read from the sample spacing in Lim et al. Fig. 3B.
+    # Each offset is relative to that profile's peak at 40 min, in plotted bin units.
+    times = (20, 30, 40)
+    series = [((1, 0, 0), (1, 1, 0)), ((1, 1, 0), (1, 1, 0))]
+    fig, axes = plt.subplots(1, 2, figsize=(8.5, 4.1), sharey=True, layout="constrained")
+    for stripe, ax, (eve, ftz) in zip((2, 3), axes, series):
+        ax.axhline(0, color=GRAY, lw=1, alpha=.6)
+        for offset, peak, color, name, marker in [
+            (-.28, eve, TEAL, "eve peak", "o"),
+            (.28, ftz, ORANGE, "ftz peak", "s"),
+        ]:
+            ax.errorbar(np.array(times) + offset, peak, yerr=(.5, .5, 0), color=color, label=name,
+                        marker=marker, ms=5, capsize=2.5, elinewidth=1, ls="--", lw=1.6)
+        ax.set(title=f"{chr(63 + stripe)}  |  Stripe {stripe}", xlabel="Time in nc14 (min)",
+               xlim=(18, 42), ylim=(-.7, 1.75), xticks=times, yticks=(-.5, 0, .5, 1, 1.5))
+        ax.grid(axis="y", alpha=.16)
+    axes[0].set_ylabel("Offset from 40-min peak (bins)")
+    axes[0].legend(loc="upper right", ncol=2, fontsize=10)
+    save_figure(fig, DIRECTORY, "24_lim_stripe_tracks")
+    plt.close(fig)
+
+
+def network_optimization_workflow():
+    fig, ax = plt.subplots(figsize=(9.8, 4.8), layout="constrained")
+    ax.set(xlim=(0, 10), ylim=(0, 5))
+    ax.axis("off")
+    blocks = [
+        (1.55, 4, "Physical constraints", "Maternal inputs, time,\ngeometry, molecule budget", GRAY),
+        (5, 4, "Candidate network", "Regulatory strengths\nand thresholds", ORANGE),
+        (1.55, 1.35, "Expression dynamics", "Transcription, translation,\nremoval and exchange", BLUE),
+        (5, 1.35, "At the readout time", "Mean, covariance and\nexpression likelihood", TEAL),
+        (8.45, 1.35, "Score the network", "Position information\nin bits", PURPLE),
+    ]
+    for x, y, title, subtitle, color in blocks:
+        ax.add_patch(FancyBboxPatch((x - 1.38, y - .63), 2.76, 1.26, boxstyle="round,pad=.05,rounding_size=.12",
+                                    facecolor="white", edgecolor=color, lw=1.6, zorder=2))
+        ax.text(x, y + .22, title, ha="center", va="center", color=color, fontsize=14, weight="semibold")
+        ax.text(x, y - .19, subtitle, ha="center", va="center", color=INK, fontsize=12, linespacing=1.3)
+    arrows = [
+        ((1.55, 2.06), (1.55, 3.32), "arc3"),
+        ((2.97, 2.04), (4.32, 3.32), "arc3"),
+        ((3.53, 1.35), (2.98, 1.35), "arc3"),
+        ((7.01, 1.35), (6.45, 1.35), "arc3"),
+        ((6.46, 4), (8.45, 2.04), "angle,angleA=90,angleB=0,rad=9"),
+    ]
+    for target, origin, connection in arrows:
+        ax.annotate("", xy=target, xytext=origin,
+                    arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.5, connectionstyle=connection))
+    ax.text(8.35, 4.2, "Update parameters", color=GRAY, ha="center", fontsize=12)
+    save_figure(fig, DIRECTORY, "25_network_optimization_workflow")
     plt.close(fig)
 
 
@@ -342,3 +481,7 @@ if __name__ == "__main__":
     decoder_walkthrough()
     observed_gap_dynamics()
     bicoid_precision_comparison()
+    gap_boundary_tracks()
+    gap_repression_swap()
+    lim_stripe_tracks()
+    network_optimization_workflow()
