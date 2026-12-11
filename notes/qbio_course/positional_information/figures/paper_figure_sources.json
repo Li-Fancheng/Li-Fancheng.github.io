@@ -209,5 +209,113 @@
     "sha256": "25bdccac67c53c363a12cbb2d5f71a8b3704bdefe8c909d17b6999824584295d",
     "rights": "© 2018 The Authors. CC BY 4.0.",
     "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/lim_2018_fig03.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/fbc5/6099890/395928963509/pnas.1810430115fig03.jpg",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6099890/#fig03",
+    "article_doi": "10.1073/pnas.1810430115",
+    "figure": "3",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; original full figure served by PubMed Central.",
+    "sha256": "c2f54d16152a0194f75009999b2b07b72b3eeea99b9dd18902b80f3286ca8e56",
+    "rights": "© 2018 Lim, Fukaya, Heist, and Levine. Published under the PNAS License to Publish; noncommercial educational reuse of original figures without separate permission under the publisher policy.",
+    "license_url": "https://www.pnas.org/about/rights-permissions"
+  },
+  {
+    "file": "figures/mcgough_2024_fig04.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3c3e/11633028/e3e3c3257367/nihms-2038240-f0004.jpg",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11633028/#F4",
+    "article_doi": "10.1103/PRXLife.2.013016",
+    "figure": "4",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; original full figure served by PubMed Central.",
+    "sha256": "ab67e569c0f43c19bce2cde0030d98599682b1c923a9210c62e52e49ecf181d3",
+    "rights": "© 2024 McGough et al., Finding the Last Bits of Positional Information, PRX Life 2, 013016. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/mcgough_2024_fig05.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3c3e/11633028/b77d73c8b9b9/nihms-2038240-f0005.jpg",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11633028/#F5",
+    "article_doi": "10.1103/PRXLife.2.013016",
+    "figure": "5",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; original full figure served by PubMed Central.",
+    "sha256": "63cd6ec33a50365e218de7a3ab3492b9c1c23c83aaec2221888a8b32448e7b92",
+    "rights": "© 2024 McGough et al., Finding the Last Bits of Positional Information, PRX Life 2, 013016. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/clark_2017_fig02.jpg",
+    "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/aa18/5633203/28d5473b119e/pbio.2002439.g002.jpg",
+    "article_url": "https://doi.org/10.1371/journal.pbio.2002439.g002",
+    "article_doi": "10.1371/journal.pbio.2002439",
+    "figure": "2",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; full figure.",
+    "sha256": "0cb0ac09a941b2345abaabd85655bad92ca19e4d5affa63c24ba15576a5321cb",
+    "rights": "© 2017 Erik Clark. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/huang_2017_fig05.jpg",
+    "image_url": "https://iiif.elifesciences.org/lax:26258%2Felife-26258-fig5-v2.tif/full/1600,/0/default.jpg",
+    "article_url": "https://elifesciences.org/articles/26258#fig5",
+    "article_doi": "10.7554/eLife.26258",
+    "figure": "5",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; full figure.",
+    "sha256": "823165cdf5406d1d54bce288eaf0f151945ef9835934f4ea8ff02ed3c9305e0e",
+    "rights": "© 2017 Huang et al. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/huang_2017_fig06.jpg",
+    "image_url": "https://iiif.elifesciences.org/lax:26258%2Felife-26258-fig6-v2.tif/full/1600,/0/default.jpg",
+    "article_url": "https://elifesciences.org/articles/26258#fig6",
+    "article_doi": "10.7554/eLife.26258",
+    "figure": "6",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; full figure.",
+    "sha256": "c45d08c33b8fe570f518365b2eaac8b3164918555e1088d0f30367e7520620fc",
+    "rights": "© 2017 Huang et al. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/erez_2026_fig01.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs44320-026-00211-y/MediaObjects/44320_2026_211_Fig1_HTML.png",
+    "article_url": "https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/1",
+    "article_doi": "10.1038/s44320-026-00211-y",
+    "figure": "1",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; full figure.",
+    "sha256": "2420ad82275dc4fc4cc6c581de61c9f4761f699625501ac362fd3b5c6f5b03e4",
+    "rights": "© 2026 Erez, Friedman and Nitzan. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/erez_2026_fig02.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs44320-026-00211-y/MediaObjects/44320_2026_211_Fig2_HTML.png",
+    "article_url": "https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/2",
+    "article_doi": "10.1038/s44320-026-00211-y",
+    "figure": "2",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; full figure.",
+    "sha256": "1b71d50a78dff0ae32364a7acb271293d918dfdc84e748fff53810c718f58ae9",
+    "rights": "© 2026 Erez, Friedman and Nitzan. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "figures/erez_2026_fig03.png",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs44320-026-00211-y/MediaObjects/44320_2026_211_Fig3_HTML.png",
+    "article_url": "https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/3",
+    "article_doi": "10.1038/s44320-026-00211-y",
+    "figure": "3",
+    "retrieved_on": "2026-12-11",
+    "modification": "None; full figure.",
+    "sha256": "0a2578f783d9c0823d6761a57b4068e5bba74b833544ada005b033bf89f96ad5",
+    "rights": "© 2026 Erez, Friedman and Nitzan. CC BY 4.0.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
 ]

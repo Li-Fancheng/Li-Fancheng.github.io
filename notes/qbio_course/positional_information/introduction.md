@@ -25,9 +25,9 @@
 
 ## 发育中的信息处理层次 {#developmental-hierarchy}
 
-![发育信息处理层次。前后轴位置 X 由 Bicoid、Caudal、Nanos 和末端系统等母源输入表示；Hb、Kr、Kni 和 Gt 形成动态的 gap 组合编码；Eve、Ftz、Run 和 Prd 等 pair-rule 基因读取并重排这些信号，帮助建立副体节边界。](figures/10_developmental_hierarchy.svg)
+![发育信息处理层次。共用前后轴的四层示意从母源 Bicoid 梯度开始，经四种 gap 表达域、七条 Eve 条纹，走到十四处副体节边界。](figures/10_developmental_hierarchy.svg)
 
-*从前后轴坐标到副体节（parasegment）边界。* 箭头表示概念上的调控与信息流。$X$ 是观察者记录的位置。母源系统建立初始分子线索，其中 Caudal 的空间分布也受 Bicoid 调控。gap 网络读取母源输入，又为 pair-rule 层提供编码。pair-rule 网络在读取时还通过自身的调控动态建立周期图案，之后由 segment-polarity 等系统细化或维持分节边界。图中的层次允许层内反馈、输入的时间变化和空间耦合。 [Tkačik 与 Gregor，2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7875500/) · [Petkova 等，2019，图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6526179/)
+*沿同一条 AP 轴读四层图案。* 前端为 0，后端为 1。第一层只画出母源输入中的 Bicoid；Caudal、Nanos 和末端系统也影响图案。第二层的四条曲线在同一位置提供一组浓度。第三层画了七条 Eve 条纹作为 pair-rule 图案的例子，最后一层用 14 条线表示副体节边界。各层的位置、表达高度和间距是教学示意。蓝色虚箭头表示母源信号可直接参与某些 pair-rule 增强子的调控，gap 与 pair-rule 各有层内调控。 [Tkačik 与 Gregor，2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7875500/) · [Petkova 等，2019，图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6526179/)
 
 **编码和解码取决于我们从哪一层提问。** 如果输入是 Bicoid 等母源线索，gap 基因的表达是读出的结果。如果要预测 *eve* 条纹，同一组 gap 蛋白又是待解码的输入。一张快照可能已经包含了前一层长期积累的结果。后面说某一组当前变量“足够”时，都要明确它们对哪一级输出、哪个时刻和哪一种预测足够。
 

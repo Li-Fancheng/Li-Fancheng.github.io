@@ -1536,6 +1536,16 @@ L 519.091476 163.515268
 L 522.845653 163.515268
 " clip-path="url(#p04dbcca65b)" style="fill: none; stroke-dasharray: 7.955,3.44; stroke-dashoffset: 0; stroke: #8057a5; stroke-width: 2.15"/>
    </g>
+   <g id="LineCollection_1">
+    <path d="M 308.857578 119.967522
+L 404.533288 119.967522
+" clip-path="url(#p04dbcca65b)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #8057a5"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 404.533288 163.852376
+L 404.533288 119.967522
+" clip-path="url(#p04dbcca65b)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #8057a5"/>
+   </g>
    <g id="line2d_23">
     <path d="M 308.857578 161.542356
 L 312.611755 161.105774
@@ -1704,6 +1714,98 @@ z
      <use xlink:href="#m2ea4f528d9" x="404.533288" y="119.967522" style="fill: #8057a5; stroke: #8057a5"/>
     </g>
    </g>
+   <g id="patch_8">
+    <path d="M 442.389048 86.824634
+Q 424.213247 102.73763 406.878641 117.914155
+" style="fill: none; stroke: #8057a5; stroke-linecap: round"/>
+    <path d="M 412.119902 116.545271
+L 406.878641 117.914155
+L 408.92829 112.899815
+" style="fill: none; stroke: #8057a5; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <!-- Half maximum -->
+    <g style="fill: #8057a5" transform="translate(413.974527 80.95692) scale(0.121129 -0.121129)">
+     <defs>
+      <path id="ArialMT-2b" d="M 513 0
+L 513 4581
+L 1119 4581
+L 1119 2700
+L 3500 2700
+L 3500 4581
+L 4106 4581
+L 4106 0
+L 3500 0
+L 3500 2159
+L 1119 2159
+L 1119 0
+L 513 0
+z
+" transform="scale(0.015625)"/>
+      <path id="ArialMT-50" d="M 422 0
+L 422 3319
+L 925 3319
+L 925 2853
+Q 1081 3097 1340 3245
+Q 1600 3394 1931 3394
+Q 2300 3394 2536 3241
+Q 2772 3088 2869 2813
+Q 3263 3394 3894 3394
+Q 4388 3394 4653 3120
+Q 4919 2847 4919 2278
+L 4919 0
+L 4359 0
+L 4359 2091
+Q 4359 2428 4304 2576
+Q 4250 2725 4106 2815
+Q 3963 2906 3769 2906
+Q 3419 2906 3187 2673
+Q 2956 2441 2956 1928
+L 2956 0
+L 2394 0
+L 2394 2156
+Q 2394 2531 2256 2718
+Q 2119 2906 1806 2906
+Q 1569 2906 1367 2781
+Q 1166 2656 1075 2415
+Q 984 2175 984 1722
+L 984 0
+L 422 0
+z
+" transform="scale(0.015625)"/>
+      <path id="ArialMT-5b" d="M 47 0
+L 1259 1725
+L 138 3319
+L 841 3319
+L 1350 2541
+Q 1494 2319 1581 2169
+Q 1719 2375 1834 2534
+L 2394 3319
+L 3066 3319
+L 1919 1756
+L 3153 0
+L 2463 0
+L 1781 1031
+L 1600 1309
+L 728 0
+L 47 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ArialMT-2b"/>
+     <use xlink:href="#ArialMT-44" transform="translate(72.21875 0)"/>
+     <use xlink:href="#ArialMT-4f" transform="translate(127.828125 0)"/>
+     <use xlink:href="#ArialMT-49" transform="translate(150.046875 0)"/>
+     <use xlink:href="#ArialMT-3" transform="translate(177.828125 0)"/>
+     <use xlink:href="#ArialMT-50" transform="translate(205.609375 0)"/>
+     <use xlink:href="#ArialMT-44" transform="translate(288.90625 0)"/>
+     <use xlink:href="#ArialMT-5b" transform="translate(344.515625 0)"/>
+     <use xlink:href="#ArialMT-4c" transform="translate(394.515625 0)"/>
+     <use xlink:href="#ArialMT-50" transform="translate(416.734375 0)"/>
+     <use xlink:href="#ArialMT-58" transform="translate(500.03125 0)"/>
+     <use xlink:href="#ArialMT-50" transform="translate(555.640625 0)"/>
+    </g>
+   </g>
    <g id="PathCollection_3">
     <defs>
      <path id="m31ddc9d4ab" d="M 0 2.397916
@@ -1740,7 +1842,7 @@ z
      <use xlink:href="#mb343f58aa8" x="393.258975" y="108.541765" style="fill: #bd5b20; stroke: #bd5b20"/>
     </g>
    </g>
-   <g id="text_21">
+   <g id="text_22">
     <!-- B | Kr -->
     <g style="fill: #243747" transform="translate(393.164584 22.456465) scale(0.17 -0.17)">
      <defs>
@@ -1826,7 +1928,7 @@ z
    </g>
   </g>
   <g id="axes_3">
-   <g id="patch_8">
+   <g id="patch_9">
     <path d="M 582.091445 163.852376
 L 796.07952 163.852376
 L 796.07952 28.456465
@@ -1841,7 +1943,7 @@ z
        <use xlink:href="#ma8d1739b97" x="600.862329" y="163.852376" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_22">
+     <g id="text_23">
       <!-- 0.4 -->
       <g transform="translate(591.132329 181.044759) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -1856,7 +1958,7 @@ z
        <use xlink:href="#ma8d1739b97" x="675.945864" y="163.852376" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_23">
+     <g id="text_24">
       <!-- 0.6 -->
       <g transform="translate(666.215864 181.044759) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -1871,7 +1973,7 @@ z
        <use xlink:href="#ma8d1739b97" x="751.029399" y="163.852376" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
+     <g id="text_25">
       <!-- 0.8 -->
       <g transform="translate(741.299399 181.044759) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -1880,7 +1982,7 @@ z
       </g>
      </g>
     </g>
-    <g id="text_25">
+    <g id="text_26">
      <!-- Relative AP position $x/L$ -->
      <g style="fill: #243747" transform="translate(608.535483 199.241048) scale(0.15 -0.15)">
       <use xlink:href="#ArialMT-35"/>
@@ -1917,7 +2019,7 @@ z
        <use xlink:href="#m61287f2a66" x="582.091445" y="163.852376" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
+     <g id="text_27">
       <!-- 0 -->
       <g transform="translate(567.306133 168.948568) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -1930,7 +2032,7 @@ z
        <use xlink:href="#m61287f2a66" x="582.091445" y="136.220558" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_27">
+     <g id="text_28">
       <!-- 50 -->
       <g transform="translate(559.52082 141.316749) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-18"/>
@@ -1944,7 +2046,7 @@ z
        <use xlink:href="#m61287f2a66" x="582.091445" y="108.588739" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
+     <g id="text_29">
       <!-- 100 -->
       <g transform="translate(551.735508 113.68493) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-14"/>
@@ -1959,7 +2061,7 @@ z
        <use xlink:href="#m61287f2a66" x="582.091445" y="80.95692" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
+     <g id="text_30">
       <!-- 150 -->
       <g transform="translate(551.735508 86.053112) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-14"/>
@@ -1974,7 +2076,7 @@ z
        <use xlink:href="#m61287f2a66" x="582.091445" y="53.325102" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_30">
+     <g id="text_31">
       <!-- 200 -->
       <g transform="translate(551.735508 58.421293) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-15"/>
@@ -2228,17 +2330,17 @@ L 792.325343 163.852376
 L 796.07952 163.758428
 " clip-path="url(#p6f8d685cb6)" style="fill: none; stroke-dasharray: 2.15,3.5475; stroke-dashoffset: 0; stroke: #bd5b20; stroke-width: 2.15"/>
    </g>
-   <g id="patch_9">
+   <g id="patch_10">
     <path d="M 582.091445 163.852376
 L 582.091445 28.456465
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_10">
+   <g id="patch_11">
     <path d="M 582.091445 163.852376
 L 796.07952 163.852376
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_31">
+   <g id="text_32">
     <!-- C | Kni -->
     <g style="fill: #243747" transform="translate(662.153764 22.456465) scale(0.17 -0.17)">
      <defs>
@@ -2310,7 +2412,7 @@ z
    </g>
   </g>
   <g id="axes_4">
-   <g id="patch_11">
+   <g id="patch_12">
     <path d="M 58.513086 382.540848
 L 272.501161 382.540848
 L 272.501161 247.144937
@@ -2325,7 +2427,7 @@ z
        <use xlink:href="#ma8d1739b97" x="77.28397" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_32">
+     <g id="text_33">
       <!-- 0.4 -->
       <g transform="translate(67.55397 399.733231) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -2340,7 +2442,7 @@ z
        <use xlink:href="#ma8d1739b97" x="152.367505" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_33">
+     <g id="text_34">
       <!-- 0.6 -->
       <g transform="translate(142.637505 399.733231) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -2355,7 +2457,7 @@ z
        <use xlink:href="#ma8d1739b97" x="227.45104" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_34">
+     <g id="text_35">
       <!-- 0.8 -->
       <g transform="translate(217.72104 399.733231) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -2364,7 +2466,7 @@ z
       </g>
      </g>
     </g>
-    <g id="text_35">
+    <g id="text_36">
      <!-- Relative AP position $x/L$ -->
      <g style="fill: #243747" transform="translate(84.957123 417.92952) scale(0.15 -0.15)">
       <use xlink:href="#ArialMT-35"/>
@@ -2401,7 +2503,7 @@ z
        <use xlink:href="#m61287f2a66" x="58.513086" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_36">
+     <g id="text_37">
       <!-- 0 -->
       <g transform="translate(43.727773 387.63704) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -2414,7 +2516,7 @@ z
        <use xlink:href="#m61287f2a66" x="58.513086" y="354.909029" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_37">
+     <g id="text_38">
       <!-- 50 -->
       <g transform="translate(35.942461 360.005221) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-18"/>
@@ -2428,7 +2530,7 @@ z
        <use xlink:href="#m61287f2a66" x="58.513086" y="327.277211" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_38">
+     <g id="text_39">
       <!-- 100 -->
       <g transform="translate(28.157148 332.373402) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-14"/>
@@ -2443,7 +2545,7 @@ z
        <use xlink:href="#m61287f2a66" x="58.513086" y="299.645392" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_39">
+     <g id="text_40">
       <!-- 150 -->
       <g transform="translate(28.157148 304.741583) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-14"/>
@@ -2458,7 +2560,7 @@ z
        <use xlink:href="#m61287f2a66" x="58.513086" y="272.013573" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_40">
+     <g id="text_41">
       <!-- 200 -->
       <g transform="translate(28.157148 277.109765) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-15"/>
@@ -2467,7 +2569,7 @@ z
       </g>
      </g>
     </g>
-    <g id="text_41">
+    <g id="text_42">
      <!-- Relative fluorescence -->
      <g style="fill: #243747" transform="translate(21.00041 386.542892) rotate(-90) scale(0.15 -0.15)">
       <use xlink:href="#ArialMT-35"/>
@@ -2738,17 +2840,17 @@ L 268.746984 382.540848
 L 272.501161 382.540848
 " clip-path="url(#p3f6f107daa)" style="fill: none; stroke-dasharray: 2.15,3.5475; stroke-dashoffset: 0; stroke: #bd5b20; stroke-width: 2.15"/>
    </g>
-   <g id="patch_12">
+   <g id="patch_13">
     <path d="M 58.513086 382.540848
 L 58.513086 247.144937
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_13">
+   <g id="patch_14">
     <path d="M 58.513086 382.540848
 L 272.501161 382.540848
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_42">
+   <g id="text_43">
     <!-- D | Gt -->
     <g style="fill: #243747" transform="translate(142.825405 222.642163) scale(0.17 -0.17)">
      <defs>
@@ -2844,7 +2946,7 @@ z
   </g>
   <g id="axes_5">
    <g id="legend_1">
-    <g id="patch_14">
+    <g id="patch_15">
      <path d="M 325.918022 347.620285
 L 505.785209 347.620285
 Q 508.585209 347.620285 508.585209 344.820285
@@ -2857,7 +2959,7 @@ Q 323.118022 347.620285 325.918022 347.620285
 z
 " style="fill: #ffffff; opacity: 0.94"/>
     </g>
-    <g id="text_43">
+    <g id="text_44">
      <!-- Minutes since nc13 began -->
      <g style="fill: #243747" transform="translate(328.718022 298.58591) scale(0.15 -0.15)">
       <defs>
@@ -3005,7 +3107,7 @@ L 361.08099 314.035324
 L 375.08099 314.035324
 " style="fill: none; stroke: #2767a0; stroke-width: 2.15; stroke-linecap: square"/>
     </g>
-    <g id="text_44">
+    <g id="text_45">
      <!-- 24 -->
      <g style="fill: #243747" transform="translate(386.28099 318.935324) scale(0.14 -0.14)">
       <use xlink:href="#ArialMT-15"/>
@@ -3018,7 +3120,7 @@ L 361.08099 334.173996
 L 375.08099 334.173996
 " style="fill: none; stroke-dasharray: 7.955,3.44; stroke-dashoffset: 0; stroke: #8057a5; stroke-width: 2.15"/>
     </g>
-    <g id="text_45">
+    <g id="text_46">
      <!-- 37 -->
      <g style="fill: #243747" transform="translate(386.28099 339.073996) scale(0.14 -0.14)">
       <defs>
@@ -3047,7 +3149,7 @@ L 443.851615 314.035324
 L 457.851615 314.035324
 " style="fill: none; stroke-dasharray: 13.76,3.44,2.15,3.44; stroke-dashoffset: 0; stroke: #177569; stroke-width: 2.15"/>
     </g>
-    <g id="text_46">
+    <g id="text_47">
      <!-- 55 -->
      <g style="fill: #243747" transform="translate(469.051615 318.935324) scale(0.14 -0.14)">
       <use xlink:href="#ArialMT-18"/>
@@ -3060,7 +3162,7 @@ L 443.851615 334.173996
 L 457.851615 334.173996
 " style="fill: none; stroke-dasharray: 2.15,3.5475; stroke-dashoffset: 0; stroke: #bd5b20; stroke-width: 2.15"/>
     </g>
-    <g id="text_47">
+    <g id="text_48">
      <!-- 68 -->
      <g style="fill: #243747" transform="translate(469.051615 339.073996) scale(0.14 -0.14)">
       <use xlink:href="#ArialMT-19"/>
@@ -3070,7 +3172,7 @@ L 457.851615 334.173996
    </g>
   </g>
   <g id="axes_6">
-   <g id="patch_15">
+   <g id="patch_16">
     <path d="M 582.091445 382.540848
 L 796.07952 382.540848
 L 796.07952 247.144937
@@ -3085,7 +3187,7 @@ z
        <use xlink:href="#ma8d1739b97" x="591.818176" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_48">
+     <g id="text_49">
       <!-- 24 -->
       <g transform="translate(584.032863 399.733231) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-15"/>
@@ -3099,7 +3201,7 @@ z
        <use xlink:href="#ma8d1739b97" x="649.294312" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_49">
+     <g id="text_50">
       <!-- 37 -->
       <g transform="translate(641.508999 399.733231) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-16"/>
@@ -3113,7 +3215,7 @@ z
        <use xlink:href="#ma8d1739b97" x="702.349206" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_50">
+     <g id="text_51">
       <!-- 49 -->
       <g transform="translate(694.563894 399.733231) scale(0.14 -0.14)">
        <defs>
@@ -3164,7 +3266,7 @@ z
        <use xlink:href="#ma8d1739b97" x="759.825342" y="382.540848" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_51">
+     <g id="text_52">
       <!-- 62 -->
       <g transform="translate(752.04003 399.733231) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-19"/>
@@ -3172,7 +3274,7 @@ z
       </g>
      </g>
     </g>
-    <g id="text_52">
+    <g id="text_53">
      <!-- Minutes since nc13 began -->
      <g style="fill: #243747" transform="translate(601.951889 417.59993) scale(0.15 -0.15)">
       <use xlink:href="#ArialMT-30"/>
@@ -3214,7 +3316,7 @@ L 796.07952 379.565114
        <use xlink:href="#m61287f2a66" x="582.091445" y="379.565114" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_53">
+     <g id="text_54">
       <!-- 0.56 -->
       <g transform="translate(547.846133 384.661305) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -3235,7 +3337,7 @@ L 796.07952 349.807771
        <use xlink:href="#m61287f2a66" x="582.091445" y="349.807771" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_54">
+     <g id="text_55">
       <!-- 0.58 -->
       <g transform="translate(547.846133 354.903962) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -3256,7 +3358,7 @@ L 796.07952 320.050427
        <use xlink:href="#m61287f2a66" x="582.091445" y="320.050427" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_55">
+     <g id="text_56">
       <!-- 0.60 -->
       <g transform="translate(547.846133 325.146619) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -3277,7 +3379,7 @@ L 796.07952 290.293084
        <use xlink:href="#m61287f2a66" x="582.091445" y="290.293084" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_56">
+     <g id="text_57">
       <!-- 0.62 -->
       <g transform="translate(547.846133 295.389276) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -3298,7 +3400,7 @@ L 796.07952 260.535741
        <use xlink:href="#m61287f2a66" x="582.091445" y="260.535741" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_57">
+     <g id="text_58">
       <!-- 0.64 -->
       <g transform="translate(547.846133 265.631932) scale(0.14 -0.14)">
        <use xlink:href="#ArialMT-13"/>
@@ -3308,25 +3410,10 @@ L 796.07952 260.535741
       </g>
      </g>
     </g>
-    <g id="text_58">
+    <g id="text_59">
      <!-- Half-height position $x/L$ -->
      <g style="fill: #243747" transform="translate(540.096133 393.067892) rotate(-90) scale(0.15 -0.15)">
       <defs>
-       <path id="ArialMT-2b" d="M 513 0
-L 513 4581
-L 1119 4581
-L 1119 2700
-L 3500 2700
-L 3500 4581
-L 4106 4581
-L 4106 0
-L 3500 0
-L 3500 2159
-L 1119 2159
-L 1119 0
-L 513 0
-z
-" transform="scale(0.015625)"/>
        <path id="ArialMT-10" d="M 203 1375
 L 203 1941
 L 1931 1941
@@ -3416,12 +3503,12 @@ z
      <use xlink:href="#m11e525f23c" x="786.352789" y="357.514941" style="fill: #243747; stroke: #243747"/>
     </g>
    </g>
-   <g id="patch_16">
+   <g id="patch_17">
     <path d="M 582.091445 382.540848
 L 582.091445 247.144937
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_17">
+   <g id="patch_18">
     <path d="M 582.091445 382.540848
 L 796.07952 382.540848
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
@@ -3446,7 +3533,7 @@ L 796.07952 382.540848
      <use xlink:href="#mb343f58aa8" x="786.352789" y="357.514941" style="fill: #bd5b20; stroke: #bd5b20"/>
     </g>
    </g>
-   <g id="text_59">
+   <g id="text_60">
     <!-- E | Posterior Kr -->
     <g style="fill: #243747" transform="translate(627.190873 222.642163) scale(0.17 -0.17)">
      <defs>

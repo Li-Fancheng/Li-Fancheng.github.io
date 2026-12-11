@@ -74,8 +74,9 @@ def french_flag():
     assert np.all(white >= -1e-12)
     for p, color, name in zip([blue, white, red], colors, ["Blue", "White", "Red"]):
         ax.plot(z, p, color=color, label=name)
-    ax.text(.04, .51, r"$\sigma_c/c_0=0.045$", transform=ax.transAxes)
-    ax.set(xlabel=r"Relative position $z=x/L$", ylabel="Fate probability over repeated reads",
+    ax.text(.04, .51, r"$\sigma_c/c_0=0.045$", transform=ax.transAxes, fontsize=13)
+    ax.set(xlabel=r"Relative position $z=x/L$" + "\n" + r"$P_{\rm blue}+P_{\rm white}+P_{\rm red}=1$",
+           ylabel="Fate probability over repeated reads",
            xlim=(0, 1), ylim=(0, 1.04))
     ax.legend(loc="center right", fontsize=13)
     for ax in (axes[0], axes[2]):
@@ -185,7 +186,8 @@ def reading_noise():
             ax.plot(g, density, color=color, label=label)
             ax.fill_between(g, density, color=color, alpha=.12)
             ax.axvline(mean, color=color, ls=":", lw=1)
-        ax.text(.05, .82, rf"$\sigma_g={sigma}$", transform=ax.transAxes, fontsize=16)
+        ax.text(.05, .82, rf"$\sigma_g={sigma},\quad d^\prime={10/sigma:g}$",
+                transform=ax.transAxes, fontsize=16)
         ax.set(xlabel="One expression reading $g$\n(arbitrary units)",
                ylabel="Probability density\nof repeated readings", xlim=(35, 175), ylim=(0, .088))
         ax.legend(loc="upper right")
@@ -206,7 +208,9 @@ def reading_noise():
         ax.scatter([z0], [mean], color=INK, s=24, zorder=4)
         ax.annotate("", xy=(right, 76), xytext=(left, 76),
                     arrowprops=dict(arrowstyle="<->", color=GREEN, lw=1.4))
-        ax.text(z0, 69, rf"Half-width: $\sigma_x/L={sigma_z:g}$", ha="center", color=GREEN, fontsize=14)
+        ax.text(z0, 69, rf"$1\sigma$ positional uncertainty: $\sigma_x/L={sigma_z:g}$",
+                ha="center", color=GREEN, fontsize=13, zorder=5,
+                bbox=dict(facecolor="white", edgecolor="none", alpha=.87, pad=1))
         ax.text(.05, .89, r"Same reading noise: $\sigma_g=5$", transform=ax.transAxes, fontsize=14)
         ax.set(xlabel=r"Relative position $x/L$", ylabel="Mean expression $\\mu(x)$\n(arbitrary units)",
                xlim=(.37, .43), ylim=(65, 135), xticks=[.37, .39, .4, .41, .43])
@@ -429,10 +433,14 @@ def mean_and_worst():
     assert np.isclose(geometric(uniform), geometric(defective), rtol=1e-12)
     fig, axes = plt.subplots(1, 2, figsize=(11.7, 4.9), layout="constrained")
     title(axes[0], "A  |  Equal geometric mean error")
+    axes[0].axvspan(.45, .55, color=ORANGE, alpha=.12, lw=0)
     axes[0].plot(x, 100*uniform, color=BLUE, label="Uniform precision")
     axes[0].plot(x, 100*defective, color=ORANGE, label="A local defect")
+    axes[0].annotate("Critical segmentation\nboundary (example)", xy=(.50, 3.8), xytext=(.70, 3.8),
+                     ha="center", va="center", fontsize=12,
+                     arrowprops=dict(arrowstyle="->", color=MUTED, lw=1))
     axes[0].set(xlabel="$x/W$", ylabel=r"$100\,\sigma_x/W$ (%)", xlim=(0, 1), ylim=(0, 7))
-    axes[0].legend()
+    axes[0].legend(loc="upper left")
     title(axes[1], "B  |  Average and worst-case objectives")
     categories = ["Geometric mean", "RMS error", "Worst position"]
     for offset, arr, color, label in [(-.18, uniform, BLUE, "Uniform"), (.18, defective, ORANGE, "Local defect")]:

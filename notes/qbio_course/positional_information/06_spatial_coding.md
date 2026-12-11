@@ -19,11 +19,21 @@ $$
 
 ![共同空间偏移保持两个核的次序，Gaussian 模型中错序概率随误差相关系数升高而下降。](figures/14_correlated_position_errors.svg)
 
-*相同的单核误差可以对应不同的集体顺序。* 右图固定 $d=\sigma$，计算一对相邻位置的错序概率。整排核全部有序的概率还取决于完整的空间协方差。
+*相同的单核误差可以对应不同的集体顺序。* A 的空心圆是原位置，实心圆是解码位置。上行的共同偏移在差分时抵消，下行的差分误差使两点的次序调换。B 固定 $d/\sigma=1$，纵轴给出一对相邻位置的错序概率。整排核全部有序的概率还取决于完整的空间协方差。McGough 等先用 $\rho(r)=e^{-r/\xi}$ 作为理论示例，比较相关长度 $\xi$ 改变时集体位置有多精确。
 
 McGough 等测量同一胚胎内 *eve*、*run* 和 *prd* 的条纹峰位，发现邻近条纹的位置误差相关，相关性随间距衰减。他们的理论模型表明，约 $0.2L$ 的相关长度可弥补集体位置的信息缺口，条纹数据支持长程误差相关的量级。这个解释可以在每个核都只给出自己的定位信号时成立。当一批位置一起偏移，整批的顺序也可以保留下来。 [McGough 等，2024，图 3–5](https://tglab.princeton.edu/wp-content/uploads/2024/04/mcgoughal_24.pdf#page=5)
 
-实际估计时，先为每条条纹拟合峰位随发育阶段的平均趋势，再用测得的峰位减去该阶段的拟合值，得到每枚胚胎的位置残差。对同一枚胚胎的两条条纹，乘上它们各自的位置残差，再对胚胎取平均，得到这一对条纹的误差协方差。除以两条条纹的位置残差标准差之积，就得到可与图中 $\rho$ 比较的相关系数。原图 4 把 21 条条纹构成的 210 对按平均间距绘在同一张图上，横轴是间距，纵轴是相关系数，红线帮助看出趋势。保留同胚胎的配对很重要，打乱配对会抹去共同偏移。 [McGough 等，2024，原图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11633028/#fig4)
+### 怎样从 21 条实测条纹得到空间相关？ {#read-stripe-correlations}
+
+实际估计时，先为每条条纹拟合峰位随发育阶段的平均趋势，再用实测峰位减去对应阶段的拟合值。对同一枚胚胎的两条条纹，乘上各自的位置残差，再跨胚胎取平均，得到这一对条纹的误差协方差。除以两个位置残差标准差之积，即得相关系数 $C_{nm}$。保留同胚胎的配对很重要，打乱配对会抹去共同偏移。
+
+![McGough 等图 4。21 条纹的 210 个不同配对中，位置残差相关随平均条纹间距下降。](figures/mcgough_2024_fig04.jpg)
+
+图 4 的每个蓝圈对应 21 条条纹组成的 210 个不同条纹对之一，也就是 $21\times21$ 相关矩阵的一个非对角元素。横轴是该对条纹平均相距多少胚胎全长，纵轴是无量纲相关系数。误差线来自反复把数据随机分半后所得估计的散布。最近的条纹对几乎同向偏移，间距约 $0.2L$ 时相关仍明显为正。红色平滑线用于看趋势，实验曲线的形状也超出了前述单指数模型。这里测得的是不同胚胎里 Eve、Run、Prd 的条纹峰位残差，上一节的两个核则是理解差分误差的模型。 [McGough 等，Finding the Last Bits of Positional Information，PRX Life 2，013016（2024），图 4](https://journals.aps.org/prxlife/abstract/10.1103/PRXLife.2.013016) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+![McGough 等图 5。把更多相邻条纹纳入联合统计后，每条条纹平均对应的额外信息升高，并接近参考缺口。](figures/mcgough_2024_fig05.jpg)
+
+图 5 使用同一组残差，把横轴改为联合统计的相邻条纹数。若将位置误差近似为多元高斯，有相关的联合分布比独立误差占据更小的有效体积。纵轴将这项熵差除以条纹数，单位为 bits/stripe。蓝点和误差线来自对有限样本做外推的估计。约 19 条以后接近平台，估计增益为 $1.65\pm0.08$ bits/stripe。红虚线标出论文对逐核定位信息缺口 $1.68\pm0.07$ bits/cell 的估计范围。两种估计在误差内相符，支持集体位置波动足以弥补缺口的解释。 [McGough 等，PRX Life 2，013016（2024），图 5 与式 9](https://tglab.princeton.edu/wp-content/uploads/2024/04/mcgoughal_24.pdf#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## 给解码器加入邻域，能多知道多少？ {#neighborhood-decoding}
 
@@ -31,11 +41,25 @@ McGough 等测量同一胚胎内 *eve*、*run* 和 *prd* 的条纹峰位，发�
 
 Erez、Friedman 与 Nitzan 用相同果蝇数据比较两种读法。一个解码器只看本核，另一个同时看前后相邻位置的表达。邻域条件下，野生型的绝对位置推断和 Eve、Run、Prd 表达预测都有改善。在 *osk* 突变背景中，预测位置的后验也更集中。这里增加的是计算解码器可以使用的观测变量。McGough 的集体精度则着眼于位置误差本来就怎样相关。要检验胚胎是否真正使用邻域信息，还需要在保持本核输入近似相同的情况下改变邻域，再测新的下游表达。 [Erez 等，2026，图 2–4](https://link.springer.com/article/10.1038/s44320-026-00211-y)
 
+### 先在野生型数据上检验邻域读数 {#read-wild-type-neighborhood}
+
+![Erez 等图 1。邻域解码示意、相邻位置的 gap 和 pair-rule 表达相关，以及两种读取范围下的信息量。](figures/erez_2026_fig01.png)
+
+在图 1 先读 B、C，横轴是相邻位置的表达相关系数。这与 McGough 图 4 计算的条纹峰位残差相关是两个不同的统计量。接着对照 A 的两个读数集合，再看 D 中橙色邻域读数与蓝色单核读数给出的位置信息。D 的灰色参考线是论文采用的唯一定位所需信息量。 [Erez 等，2026，图 1](https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+![Erez 等图 2。用单基因或三基因构造解码图，并比较四种基因数下的预测误差与后验宽度。](figures/erez_2026_fig02.png)
+
+图 2 用 254 枚野生型胚胎训练，在另一组 38 枚野生型胚胎上检验。A 只用 Kr，B 用 Kr、Gt、Hb。沿对应热图的红色对角线找预测集中处，再检查偏离对角线的分支。D 比较后验峰位置偏离真值多少，E 比较后验有多宽，同一组读数可在这两项标准下得到不同评价。 [Erez 等，2026，图 2](https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+![Erez 等图 3。用野生型的两种位置后验重建 pair-rule 表达，与 34 枚独立的野生型胚胎定量对照。](figures/erez_2026_fig03.png)
+
+图 3 将两种位置后验映射回 pair-rule 表达。对照 B 中的红色实测 Prd 剖面和橙、蓝预测，再在 C 找误差改善最明显的位置，最后用 D 判断改善是否也出现在 Eve 与 Run。pair-rule 比较使用了 34 枚野生型胚胎。下一张图把同样的读法用于 *osk* 扰动。 [Erez 等，2026，图 3](https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ![osk 突变胚胎的四种 gap 蛋白实测剖面、单核与邻域解码图，以及 pair-rule 表达比较。](figures/erez_2026_fig04.png)
 
 ### 怎样读这张图 {#read-neighborhood-decoders}
 
-A 是 *osk* 和野生型的实测 gap 蛋白剖面。在 B 的两张解码图上找同一个真实 AP 位置，沿纵轴比较两套规则给出的推断坐标。灰阶是平均对数位置概率。再去 C 看哪些 *prd* 表达峰接近独立测量的红线，并用 D、E 的后验标准差比较不同位置和胚胎中的不确定性。两套解码器使用同一组实验材料，区别在于允许输入多少邻近位置的读数。图上更集中的后验测量的是加入邻域变量给计算模型带来的收益。前一张图中的错序率变化仅需同一胚胎里存在共同误差。 [Erez、Friedman 与 Nitzan，2026，图 4](https://link.springer.com/article/10.1038/s44320-026-00211-y) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+A 左为 *osk*、右为野生型，绿色 Kni、棕色 Kr、黄绿色 Gt、粉色 Hb。B 左为邻域解码、右为单核解码。在两个图上找同一个真实 AP 位置，沿纵轴比较推断坐标。灰阶是平均对数位置概率。C 中红线是独立测量的平均 *prd* 剖面，橙线和蓝线分别为两种预测。D、E 使用 28 枚 *osk* 胚胎，用后验标准差比较位置的不确定性，值越小表示后验越集中。这里增加邻域变量的是计算解码器。能否通过分子机制取得同样的邻域读数，仍需实验检验。 [Erez、Friedman 与 Nitzan，2026，图 4](https://link.springer.com/article/10.1038/s44320-026-00211-y/figures/4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## 在共享细胞质里，邻域作用可能怎样发生？ {#shared-cytoplasm}
 
