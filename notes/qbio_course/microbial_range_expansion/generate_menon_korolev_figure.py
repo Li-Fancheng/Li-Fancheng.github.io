@@ -24,7 +24,7 @@ def main():
     for axis in (fitness, selection):
         axis.axvspan(-1, 1, color="#F0F2F5", zorder=0)
         axis.axhline(0, color="#627282", lw=0.9, zorder=1)
-        axis.set(xlim=(-8, 8), xlabel=r"$x/L_b$")
+        axis.set(xlim=(-8, 8), xlabel=r"$s/L_b$")
 
     for reach, color, line_style in ((3, "#0072B2", "-"), (9, "#B54C12", "--")):
         # Exact metabolite profile for a sharp step in the source fractions.

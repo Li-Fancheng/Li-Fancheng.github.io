@@ -54,10 +54,10 @@ def main():
     speed.hlines(2, 0, 1, colors="#88949C", linestyles="--", linewidth=1)
     speed.vlines(1, 1.7, 2, colors="#88949C", linestyles="--", linewidth=1)
     speed.scatter([1], [2], color="#A94017", s=55, zorder=3)
-    speed.annotate(r"$c_*=2\sqrt{Dr}$", xy=(1, 2), xytext=(1.34, 3.28),
+    speed.annotate(r"$c_*=2\sqrt{D_cg_0}$", xy=(1, 2), xytext=(1.34, 3.28),
                    arrowprops={"arrowstyle": "-", "color": "#A94017"}, color="#A94017")
     speed.set(xlim=(0, 3.55), ylim=(1.7, 4.65), xlabel=r"$\lambda\ell$",
-              ylabel=r"$c/\sqrt{Dr}$")
+              ylabel=r"$c/\sqrt{D_cg_0}$")
     speed.set_title("(b) Tail decay and speed", loc="left")
 
     directory = TOPIC / "figures"

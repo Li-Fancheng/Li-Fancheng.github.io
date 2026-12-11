@@ -121,13 +121,18 @@
   "microbial_range_expansion/figures/teaching_fisher_migration": {"width": 870, "kind": "model"},
   "microbial_range_expansion/figures/teaching_fisher_tail": {"width": 890, "kind": "model"},
   "microbial_range_expansion/figures/teaching_fisher_speed": {"width": 890, "kind": "model"},
+  "microbial_range_expansion/figures/teaching_fisher_packet": {"width": 890, "kind": "model"},
   "microbial_range_expansion/figures/teaching_frontier": {"width": 900, "kind": "model"},
   "microbial_range_expansion/figures/teaching_frontier_walk": {"width": 870, "kind": "model"},
   "microbial_range_expansion/figures/teaching_frontier_roughness": {"width": 880, "kind": "model"},
   "microbial_range_expansion/figures/teaching_ecology": {"width": 900, "kind": "model"},
+  "microbial_range_expansion/figures/teaching_ecology_selection": {"width": 890, "kind": "model"},
   "microbial_range_expansion/figures/teaching_metabolites": {"width": 785, "kind": "model"},
   "microbial_range_expansion/figures/teaching_pressure": {"width": 875, "kind": "model"},
+  "microbial_range_expansion/figures/teaching_contact": {"width": 860, "kind": "model"},
   "microbial_range_expansion/figures/teaching_depth": {"width": 860, "kind": "model"},
   "microbial_range_expansion/figures/teaching_shape": {"width": 875, "kind": "model"},
-  "microbial_range_expansion/figures/teaching_synthesis": {"width": 800, "kind": "model"}
+  "microbial_range_expansion/figures/teaching_shape_regimes": {"width": 900, "kind": "model"},
+  "microbial_range_expansion/figures/teaching_synthesis": {"width": 800, "kind": "model"},
+  "microbial_range_expansion/figures/teaching_joint_observations": {"width": 880, "kind": "model"}
 }

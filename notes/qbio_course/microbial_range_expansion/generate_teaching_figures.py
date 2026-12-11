@@ -1,5 +1,6 @@
 """Generate the coordinate and mechanism diagrams used in this series."""
 
+from math import erfc
 import sys
 from pathlib import Path
 
@@ -73,7 +74,7 @@ def coordinates():
     cross.plot(x, height, color=GREEN)
     cross.annotate("", (2.7, 3.30), (2.7, .85),
                    arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1.65})
-    cross.text(2.94, 2.08, r"$H$", color=INK, va="center")
+    cross.text(2.94, 2.08, r"$H_{\rm bio}$", color=INK, va="center")
     arrow(cross, (.02, .85), (.02, 3.27), r"$z$", (.03, 3.51), GREEN)
     cross.text(2.7, .28, "Substrate", color=GRAY, ha="center")
     export(fig, "teaching_coordinates")
@@ -185,7 +186,7 @@ def fisher():
     snapshots.set_title("(a) Track the density wave",loc="left")
     snapshots.legend(loc="upper center", bbox_to_anchor=(.5, -.26), ncol=3, fontsize=10)
     tail.plot([4.1, 10.6], [.23*np.exp(-2), .23*np.exp(-8.5)], ls="--", color=INK, lw=1.3)
-    tail.text(7.36,.037,r"Reference $e^{-\zeta/\ell}$",color=INK,fontsize=11)
+    tail.text(7.36,.037,r"Reference $e^{-\xi/\ell}$",color=INK,fontsize=11)
     tail.set(xlim=(-1,11.5),ylim=(1e-4,1),xlabel=r"Centered position $(x-X_{1/2})/\ell$",ylabel=r"$u$ (log scale)")
     tail.set_title("(b) Magnify the leading edge",loc="left")
     export(fig, "teaching_fisher_tail")
@@ -276,7 +277,7 @@ def frontier():
     sections.text(0,.22,"Three sampled times: start, near contact, after contact",ha="center",color=GRAY,fontsize=10.5)
     export(fig, "teaching_frontier_walk")
 
-    fig, (measure, slopes) = plt.subplots(1, 2, figsize=(9.55, 3.45), layout="constrained")
+    fig, (measure, slopes, local) = plt.subplots(1, 3, figsize=(11.25, 3.45), layout="constrained")
     w = np.linspace(0, 1, 115)
     y = .28+.36*w+.12*np.sin(19*w)+.035*np.sin(59*w)
     measure.axvspan(.18,.81,color=BLUE_FILL)
@@ -300,6 +301,14 @@ def frontier():
     slopes.set(xlabel=r"Window length $x$",ylabel=r"$\langle y^2\rangle$")
     slopes.set_title("(b) Fit the log–log slope",loc="left")
     slopes.legend(loc="upper left",fontsize=11)
+    time=np.geomspace(.005,350,180)
+    heterozygosity=np.exp(time)*np.array([erfc(q) for q in np.sqrt(time)])
+    local.loglog(time,heterozygosity,color=BLUE,label="Flat model")
+    local.loglog(time[time>2],1/np.sqrt(np.pi*time[time>2]),color=GRAY,ls="--",label=r"Time exponent $-1/2$")
+    local.set(xlabel=r"Time $D_g^2 t/(8D_s)$",ylabel=r"$H_{\rm het}(t,0)/H_{\rm het}(0,0)$",
+              ylim=(.022,1.22))
+    local.set_title("(c) Local diversity vs. time",loc="left")
+    local.legend(loc="lower left",fontsize=9.5)
     export(fig, "teaching_frontier_roughness")
 
 
@@ -362,7 +371,8 @@ def metabolites():
     a.text(ld*.49,.39,r"$L_d$",ha="center")
     a.annotate("",(lb/2,1.07),(-lb/2,1.07),arrowprops={"arrowstyle":"|-|","color":GREEN})
     a.text(1.0,1.09,r"$L_b$",ha="left",color=GREEN)
-    a.set(ylim=(0,1.23),ylabel="Fraction")
+    a.set(ylim=(0,1.33),ylabel="Fraction")
+    a.text(-13,1.16,r"$L_b\ll L_n\ll L_d$",color=GREEN)
     a.set_title("(a) A and B overlap in a narrow band",loc="left")
 
     for source,color in ((-4,BLUE),(4,ORANGE)):
@@ -373,17 +383,20 @@ def metabolites():
     b.set(ylim=(0,1.12),ylabel=r"$J/J(0)$")
     b.set_title("(b) Each source contributes an exponential kernel",loc="left")
 
-    c.plot(x,a_conc,color=BLUE,label=r"$n_A/P$")
-    c.plot(x,b_conc,color=ORANGE,label=r"$n_B/P$")
+    c.plot(x,a_conc,color=BLUE,label=r"$c_A/P$")
+    c.plot(x,b_conc,color=ORANGE,label=r"$c_B/P$")
     c.set(ylim=(0,1.13),ylabel="Concentration / P")
     c.legend(ncols=2,loc="center right",fontsize=10)
     c.set_title("(c) Sum the contributions from both domains",loc="left")
 
-    d.plot(x,contrast,color=INK)
+    d.plot(x,contrast,color=INK,label=r"Shown in (c): $L_n=3L_b$")
+    wide_contrast=np.sign(x)*(1-np.exp(-abs(x)/(2*ln)))
+    d.plot(x,wide_contrast,color=ORANGE,ls="--",label=r"Broader kernel: $L_n=6L_b$")
+    d.legend(loc="lower right",fontsize=9.5)
     narrow=abs(x)<=lb/2
     d.plot(x[narrow],(x/ln)[narrow],color=GREEN,ls="--",lw=2)
     d.axhline(0,color=GRAY,ls=":",lw=.8)
-    d.text(4.1,-.58,r"Near contact: $\Delta w\simeq Ps/L_n$",color=GREEN)
+    d.text(-13,.52,r"Near contact: $\Delta w\simeq Ps/L_n$",color=GREEN)
     d.set(ylim=(-1.04,1.08),ylabel=r"$(w_A-w_B)/P$")
     d.set_title("(d) Fitness contrast changes slowly inside the band",loc="left")
 
@@ -391,10 +404,12 @@ def metabolites():
     e.plot(x,overlap,ls=":",color=GREEN,label=r"Overlap $f_A(1-f_A)$")
     e.plot(x,overlap*contrast,color=INK,label=r"Selection $f_A(1-f_A)\Delta w/P$")
     e.axhline(0,color=GRAY,ls=":",lw=.8)
+    e.plot(x,overlap*wide_contrast,color=ORANGE,ls="--",lw=1.6)
     e.set(xlim=(-ld,ld),ylim=(-.065,.32),xlabel=r"Tangential coordinate $s$ (in units of $L_b$)",
           ylabel="Overlap / response")
     e.set_title("(e) Selection acts where both cell types occur",loc="left")
     e.legend(loc="upper right",fontsize=10)
+    e.text(4.0,.095,"Dashed: weaker response",color=ORANGE,fontsize=10)
     export(fig, "teaching_metabolites")
 
 
@@ -430,7 +445,8 @@ def pressure():
     a.text(0,.78,"Slow lineage",ha="center",color=INK)
     a.annotate("",(-1.9,.985),(-1.9,start+.015),arrowprops={"arrowstyle":"<->","color":"white"})
     a.text(-2.02,.80,r"$\delta$",ha="right",va="center",color="white")
-    b.text(1.78,1.075,r"$p=0$",ha="center")
+    b.text(1.78,1.075,r"$p=p_{\rm ext}=0$",ha="center")
+    b.text(-1.7,.13,"No normal flux",ha="center",color="white",fontsize=11)
     c.axvspan(-.48,.48,color=ORANGE_FILL)
     c.axhline(1,color=INK,lw=1.25)
     c.quiver(ss[4::8,5::9],rr[4::8,5::9],vs[4::8,5::9],vr[4::8,5::9],
@@ -443,6 +459,7 @@ def pressure():
     d.plot(s,time_step*vr[-1],color=BLUE,label="Shared pressure")
     d.axvspan(-.48,.48,color=ORANGE_FILL)
     d.set(xlabel=r"$s$",ylabel=r"Advance $\Delta r=v_n\Delta t$",ylim=(0,.128))
+    arrow(d,(0,.019),(0,.045),color=ORANGE)
     d.set_title("(d) Advance the exposed edge one step",loc="left")
     d.legend(loc="lower right",fontsize=12)
     export(fig,"teaching_pressure")
@@ -555,8 +572,149 @@ def synthesis():
     export(fig,"teaching_synthesis")
 
 
+def fisher_packet():
+    fig, (motion, balance) = plt.subplots(1, 2, figsize=(9.8, 3.5), layout="constrained")
+    diffusivity, speed, half_width, growth = 1, 1.3, 5, .95
+    xi = np.linspace(-half_width, half_width, 200)
+    profile = np.exp(-speed*xi/(2*diffusivity))*np.cos(np.pi*xi/(2*half_width))
+    profile /= profile.max()
+    for centre, color, label in ((5, BLUE, r"$t_0$"), (12, ORANGE, r"$t_1$")):
+        x = xi+centre
+        motion.fill_between(x, profile, color=color, alpha=.14)
+        motion.plot(x, profile, color=color, label=label)
+        motion.scatter([x[0], x[-1]], [0, 0], color=color, s=22, zorder=3)
+    arrow(motion, (5, 1.12), (12, 1.12), r"$c(t_1-t_0)$", (8.5, 1.235), INK)
+    motion.annotate("", (10,-.13), (0,-.13), arrowprops={"arrowstyle":"<->","color":BLUE})
+    motion.text(5,-.20,r"$2L$",color=BLUE,ha="center",va="top")
+    motion.set(xlim=(-.6,17.7),ylim=(-.34,1.39),yticks=[0,1],xlabel="Laboratory position $x$",
+               ylabel=r"$\psi_c$ (rescaled)")
+    motion.set_title("(a) A packet with moving zero ends",loc="left")
+    motion.legend(loc="upper right",fontsize=11)
+
+    drift_loss=speed**2/(4*diffusivity)
+    edge_loss=diffusivity*np.pi**2/(4*half_width**2)
+    balance.barh(1,growth,color=GREEN)
+    balance.barh(0,drift_loss,color=BLUE,label=r"Motion $c^2/(4D_c)$")
+    balance.barh(0,edge_loss,left=drift_loss,color=ORANGE,label=r"Zero ends $D_c\pi^2/(4L^2)$")
+    balance.axvline(growth,color=GREEN,ls=":",lw=1)
+    balance.set(xlim=(0,1.12),ylim=(-.53,1.65),yticks=[0,1],
+                yticklabels=["Losses","Growth"],xlabel="Rate (scaled)")
+    balance.text(.48,1,r"$g_0(1-\varepsilon)$",ha="center",va="center",color="white")
+    balance.set_title("(b) Growth can cover both losses",loc="left")
+    balance.legend(loc="upper right",fontsize=10, bbox_to_anchor=(1,-.24),ncol=2)
+    export(fig,"teaching_fisher_packet")
+
+
+def ecology_selection():
+    fig,(local,supply)=plt.subplots(1,2,figsize=(9.85,3.5),layout="constrained")
+    f=np.linspace(0,1,200)
+    local.axhline(0,color=GRAY,ls=":",lw=1)
+    local.axvline(.5,color=GRAY,ls=":",lw=1)
+    local.plot(f,.5-f,color=GRAY,ls="--",label=r"Advantage $\sigma(f)/\sigma_0$")
+    restore=4*f*(1-f)*(.5-f)
+    local.plot(f,restore,color=GREEN,label=r"Frequency change $4\dot f/\sigma_0$")
+    local.scatter([0,.5,1],[0,0,0],color=GREEN,s=24,zorder=4)
+    arrow(local,(.14,-.21),(.38,-.21),color=GREEN)
+    arrow(local,(.85,.21),(.63,.21),color=GREEN)
+    local.set(xlim=(-.03,1.03),ylim=(-.55,.57),xlabel=r"Fraction of type A, $f$",ylabel="Selection / response (scaled)")
+    local.set_title("(a) Rare-type advantage restores mixing",loc="left")
+    local.legend(loc="lower left",fontsize=9.9)
+
+    supply.set(xlim=(0,1.1),ylim=(0,1.09),xticks=[],yticks=[],
+               xlabel="External leucine",ylabel="External tryptophan")
+    supply.spines[["right","top"]].set_visible(False)
+    supply.fill_between([.03,1.05],[0,1.02],[.09,1.12],color=GREEN_FILL)
+    arrow(supply,(.16,.15),(.91,.90),color=GREEN)
+    supply.text(.33,.64,"Less shared\ndependence",color=GREEN,ha="center")
+    arrow(supply,(.33,.20),(.94,.20),color=BLUE)
+    supply.text(.68,.10,"Supplies the blue strain",color=BLUE,ha="center")
+    arrow(supply,(.13,.34),(.13,.92),color=ORANGE)
+    supply.text(.15,.94,"Supplies the yellow strain",color=ORANGE,ha="left")
+    supply.text(.82,1.04,"More segregated",color=INK,ha="center",fontsize=10)
+    supply.set_title("(b) Two ways to change external supply",loc="left")
+    export(fig,"teaching_ecology_selection")
+
+
+def shape_regimes():
+    fig,axes=plt.subplots(1,3,figsize=(10.1,3.1),layout="constrained",sharey=True)
+    titles=(r"(a) Dent, $\alpha<0$",r"(b) Composite bulge, $0<\alpha<\alpha_c$",r"(c) Arc, $\alpha>\alpha_c$")
+    for ax,title in zip(axes,titles):
+        diagram(ax,title,(-1.13,1.13),(-.18,1.22))
+        ax.plot([-.99,.99],[.50,.50],color=GRAY,ls=":",lw=1)
+        arrow(ax,(-.94,.04),(.95,.04),r"$s$",(.99,.04),INK)
+    for side in (-1,1):
+        axes[0].plot(side*np.array([.55,.99]),[.50,.50],color=BLUE)
+        axes[0].plot(side*np.array([0,.55]),[.19,.50],color=ORANGE)
+        axes[1].plot(side*np.array([.72,.99]),[.50,.50],color=BLUE)
+        centre=np.linspace(0,.34,80)
+        curvature=(.99-.50)/(.34**2+2*.34*(.72-.34))
+        join_height=.99-curvature*.34**2
+        axes[1].plot(side*centre,.99-curvature*centre**2,color=ORANGE)
+        axes[1].plot(side*np.array([.34,.72]),[join_height,.50],color=ORANGE)
+        axes[2].plot(side*np.array([.81,.99]),[.50,.50],color=BLUE)
+        centre=np.linspace(0,.81,100)
+        axes[2].plot(side*centre,1.05-.55*(centre/.81)**2,color=ORANGE)
+    for ax,place,speed in zip(axes,(.55,.72,.81),(r"$u_F$",r"$u_F$",r"$u_{\rm geom}$")):
+        ax.scatter([place],[.50],s=24,color=ORANGE,zorder=5)
+        arrow(ax,(place,.42),(.99,.42),speed,(.79,.30),ORANGE)
+    axes[0].text(0,.78,"Lower outward speed",ha="center",color=GRAY)
+    axes[1].text(.02,.68,"Sloped sides",ha="center",color=GRAY)
+    axes[2].text(.0,.72,"Arc reaches the boundary",ha="center",color=GRAY,fontsize=10.5)
+    export(fig,"teaching_shape_regimes")
+
+
+def contact():
+    fig, (rods, after) = plt.subplots(1, 2, figsize=(9.6, 2.85), layout="constrained")
+    for ax, title in ((rods, "(a) Elongation loads contacts"),
+                      (after, "(b) Division displaces neighbors")):
+        diagram(ax, title, (0, 8), (0, 4.25))
+        ax.axvspan(5.5, 8, color=GREEN_FILL, zorder=0)
+        ax.text(6.78, 3.70, "Nutrient supply", color=GREEN, ha="center")
+        ax.axhline(1.11, xmin=.05, xmax=.94, ls=":", color=GRAY)
+        ax.text(.45,.68,"Substrate drag opposes motion",color=GRAY,fontsize=11)
+        arrow(ax,(7.3,2.99),(5.76,2.99),color=GREEN)
+    for lo,hi,color in ((.85,2.36,BLUE),(2.54,4.40,ORANGE),(4.64,6.28,BLUE)):
+        rods.plot([lo,hi],[1.89,1.89],color=color,lw=20,solid_capstyle="round")
+    arrow(rods,(4.48,2.47),(5.45,2.47),r"$F_{ij}$",(5.1,2.77),ORANGE)
+    arrow(rods,(2.48,2.47),(1.51,2.47),color=ORANGE)
+    for lo,hi,color in ((.58,1.83,BLUE),(2.11,3.08,ORANGE),(3.43,4.38,ORANGE),(5.13,6.77,BLUE)):
+        after.plot([lo,hi],[1.89,1.89],color=color,lw=20,solid_capstyle="round")
+    after.axvline(6.28,ymin=.29,ymax=.56,ls=":",color=GRAY,lw=1)
+    arrow(after,(6.26,2.42),(7.25,2.42),r"$\Delta r$",(7.13,2.72),BLUE)
+    export(fig,"teaching_contact")
+
+
+def joint_observations():
+    fig, axes=plt.subplots(1,4,figsize=(10.15,3.4),layout="constrained",sharex=True,sharey=True)
+    s=np.linspace(0,1,120)
+    t=np.linspace(0,1,140)
+    ss,tt=np.meshgrid(s,t)
+    pocket=np.exp(-((ss-.68)/.17)**2)
+    resource=pocket*(1+.43*np.exp(-((tt-.64)/.25)**2))
+    growth=np.exp(-((ss-(.34+.25*tt))/.18)**2)*np.exp(-((tt-.85)/.21)**2)
+    motion=np.exp(-((ss-.44)/.26)**2)*np.exp(-((tt-.42)/.23)**2)
+    x_path=.30+.34/(1+np.exp(-(t-.4)/.085))
+    width=.018+.17*np.maximum(t-.62,0)
+    for ax,title in zip(axes,("(a) Nutrient","(b) Growth","(c) Displacement","(d) Lineage")):
+        ax.set_title(title,loc="left")
+        ax.axhline(.62,ls="--",color=GRAY,lw=1)
+        ax.set(xticks=[],yticks=[],xlabel=r"Arc length $s$")
+    for ax,field,cmap in zip(axes[:3],(resource,growth,motion),("Greens","Greens","Blues")):
+        ax.imshow(field,extent=(0,1,0,1),origin="lower",aspect="auto",cmap=cmap,
+                  vmin=0,vmax=field.max()*1.12,zorder=0)
+    axes[0].set_ylabel("Time on the same front")
+    axes[-1].fill_betweenx(t,x_path-width,x_path+width,color=ORANGE_FILL)
+    axes[-1].plot(x_path,t,color=ORANGE,lw=2)
+    axes[-1].annotate("Carried",(.43,.39),(.06,.29),fontsize=10,color=ORANGE,
+                      arrowprops={"arrowstyle":"-","color":ORANGE})
+    axes[-1].annotate("Descendants",(.66,.86),(.03,.94),fontsize=10,color=ORANGE,
+                      arrowprops={"arrowstyle":"-","color":ORANGE})
+    export(fig,"teaching_joint_observations")
+
+
 if __name__ == "__main__":
     configure_style()
-    for draw in (coordinates, fisher_selection, fisher_migration, fisher, frontier,
-                 ecology, metabolites, pressure, depth, shape, synthesis):
+    for draw in (coordinates, fisher_selection, fisher_migration, fisher, fisher_packet, frontier,
+                 ecology, ecology_selection, metabolites, contact, pressure, depth, shape,
+                 shape_regimes, synthesis, joint_observations):
         draw()
