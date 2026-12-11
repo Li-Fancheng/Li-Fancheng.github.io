@@ -142,8 +142,9 @@
       {
         "slug": "fisher_kpp",
         "title": "序幕——Fisher–KPP 方程",
-        "summary": "从沿海岸线传播的有利基因出发，建立反应扩散方程，推导行波存在与速度选择，再回到双色菌落里的谱系扇区。",
+        "summary": "从沿海岸线传播的有利基因出发，建立反应扩散方程，从前沿波尾和热核读出速度选择。",
         "kind": "正文与推导",
+        "main_reading_minutes": 11,
         "source": "microbial_range_expansion/01_fisher_kpp.md"
       },
       {
@@ -151,6 +152,7 @@
         "title": "第一幕——统计物理学家走进培养皿",
         "summary": "双色菌落显露出创始者涨落。踏脚石模型和等时几何把一条活跃边缘变成可计算的扇区。",
         "kind": "2007–2012",
+        "main_reading_minutes": 10,
         "source": "microbial_range_expansion/02_frontier.md"
       },
       {
@@ -158,6 +160,7 @@
         "title": "第二幕——前沿上的细胞开始互相供养",
         "summary": "从交叉供养酵母的色块出发，看频率依赖选择、人口密度与代谢物扩散怎样重写前沿竞争。",
         "kind": "2011–2015",
+        "main_reading_minutes": 11,
         "source": "microbial_range_expansion/03_ecology.md"
       },
       {
@@ -165,6 +168,7 @@
         "title": "第三幕 A——菌落内部的生长与机械输运",
         "summary": "从细胞接触推挤到压力场和多物种生物膜，追踪局部生长怎样变成材料位移。",
         "kind": "生长力学",
+        "main_reading_minutes": 10,
         "source": "microbial_range_expansion/04_bulk_growth.md"
       },
       {
@@ -172,6 +176,7 @@
         "title": "第三幕 B——前沿形态与谱系动力学",
         "summary": "研究局部法线怎样带动谱系，并用 KPZ–Fisher 耦合区分径向推进与横向竞争。",
         "kind": "界面统计物理",
+        "main_reading_minutes": 9,
         "source": "microbial_range_expansion/05_interface_dynamics.md"
       },
       {
@@ -179,7 +184,22 @@
         "title": "尾声——从营养输运到空间组织",
         "summary": "用一段双色前沿串起营养、局部增殖、材料运动与谱系，再并排比较各模型的取舍。",
         "kind": "尾声与反思",
+        "main_reading_minutes": 5,
         "source": "microbial_range_expansion/06_epilogue.md"
+      }
+    ],
+    "supplements": [
+      {
+        "slug": "fisher_kpp_advanced",
+        "source": "microbial_range_expansion/fisher_kpp_advanced.md"
+      },
+      {
+        "slug": "fisher_kpp_assay",
+        "source": "microbial_range_expansion/fisher_kpp_assay.md"
+      },
+      {
+        "slug": "menon_korolev",
+        "source": "microbial_range_expansion/menon_korolev.md"
       }
     ]
   },

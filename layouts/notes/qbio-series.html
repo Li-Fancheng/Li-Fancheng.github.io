@@ -6,7 +6,10 @@
       <a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
       <h1>{{ .Title }}</h1>
       {{ with .Params.subtitle }}<p class="cell-cycle-subtitle">{{ . }}</p>{{ end }}
-      <p class="cell-cycle-meta">{{ len $series.parts }} 篇笔记 · 按下列顺序阅读</p>
+      {{- $timed := where $series.parts "main_reading_minutes" "ne" nil -}}
+      {{- $minutes := 0 -}}
+      {{- range $timed }}{{ $minutes = add $minutes .main_reading_minutes }}{{ end -}}
+      <p class="cell-cycle-meta">{{ len $series.parts }} 篇笔记 · {{ if and $minutes (eq (len $timed) (len $series.parts)) }}主线合计约 {{ $minutes }} 分钟{{ else }}按下列顺序阅读{{ end }}</p>
     </header>
     {{ .Content }}
     <nav class="qbio-series-directory" aria-label="{{ .Title }}阅读目录">
@@ -18,7 +21,7 @@
             <div>
               <a class="qbio-part-title" href="{{ $part.url }}">{{ $part.title }}</a>
               <p>{{ $part.summary }}</p>
-              <span class="cell-cycle-meta">{{ $part.kind }} · {{ $page.ReadingTime }} {{ i18n "minute_read" }}</span>
+              <span class="cell-cycle-meta">{{ $part.kind }} · {{ with $part.main_reading_minutes }}主线约 {{ . }} 分钟{{ else }}{{ $page.ReadingTime }} {{ i18n "minute_read" }}{{ end }}</span>
             </div>
           </li>
         {{ end }}

@@ -6,7 +6,8 @@
 {{- $sources := dict -}}
 {{- $anchors := dict -}}
 {{- $parts := slice -}}
-{{- range $topic.parts -}}
+{{- range $group, $entries := (slice $topic.parts (default (slice) $topic.supplements)) -}}
+{{- range $entries -}}
   {{- $sourcePath := printf "notes/qbio_course/%s" .source -}}
   {{- $pagePath := printf "%s%s/" $topic.root .slug -}}
   {{- $page := site.GetPage $pagePath -}}
@@ -15,8 +16,10 @@
   {{- end -}}
   {{- $url := $page.RelPermalink -}}
   {{- $sources = merge $sources (dict $sourcePath $url) -}}
-  {{- $part := merge . (dict "url" $url "pagePath" $pagePath) -}}
-  {{- $parts = $parts | append $part -}}
+  {{- if eq $group 0 -}}
+    {{- $part := merge . (dict "url" $url "pagePath" $pagePath) -}}
+    {{- $parts = $parts | append $part -}}
+  {{- end -}}
   {{- $source := readFile $sourcePath -}}
   {{- $ids := slice -}}
   {{- range findRE `\{#[^}]+\}` $source -}}
@@ -31,5 +34,6 @@
     {{- end -}}
     {{- $anchors = merge $anchors (dict . (printf "%s#%s" $url .)) -}}
   {{- end -}}
+{{- end -}}
 {{- end -}}
 {{- return (dict "parts" $parts "sources" $sources "anchors" $anchors) -}}
