@@ -69,7 +69,7 @@ Petkova 等提出，pair-rule 系统可能近似用尽了单核 gap 蛋白快照
 
 ### 从末端信号受扰的胚胎读出第六条 Eve {#etsl-case}
 
-以母源末端系统受扰的 *etsl* 胚胎为例。先看补图 S2A 中四种 gap 蛋白沿前后轴的曲线。野生型训练用核周期 14 的 40–44 分钟样本；突变体的 gap 蛋白读数取自 38–48 分钟，独立的 pair-rule 峰位测量主要取自 45–55 分钟。为比较绝对表达，在不同染色批次中用同一载玻片上的野生型对照校准浓度。随后对每枚突变胚胎的每个位置输入四个实测值，各自得到一列后验，再把同一个位置的后验跨胚胎平均。这个顺序使表达波动也体现在解码图上。 [Petkova 等，2019，STAR Methods 与补图 S2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6526179/)
+以母源末端系统受扰的 *etsl* 胚胎为例。先看补图 S2A 中四种 gap 蛋白沿前后轴的曲线。野生型训练用核周期 14 的 40–44 分钟样本。突变体的 gap 蛋白读数取自 38–48 分钟，独立的 pair-rule 峰位测量主要取自 45–55 分钟。为比较绝对表达，在不同染色批次中用同一载玻片上的野生型对照校准浓度。随后对每枚突变胚胎的每个位置输入四个实测值，各自得到一列后验，再把同一个位置的后验跨胚胎平均。这个顺序使表达波动也体现在解码图上。 [Petkova 等，2019，补图 S2](https://tglab.princeton.edu/wp-content/uploads/2013/03/Petkovaal_2019.pdf#page=17) · [STAR Methods](https://tglab.princeton.edu/wp-content/uploads/2013/03/Petkovaal_2019.pdf#page=24)
 
 ![六种母源扰动下的解码图，附独立测得的突变胚胎 Eve 表达剖面。A 面板上方展示末端系统受扰时的解码图，下方为实际 Eve 条纹。](figures/petkova_2019_fig04.png)
 
