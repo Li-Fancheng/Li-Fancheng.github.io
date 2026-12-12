@@ -25,6 +25,36 @@ Farrell 等（2013）模拟固体表面不运动的杆菌。细胞通过伸长�
 
 ### 机械推挤与慢生长菌株的前沿存续 {#giometto-pressure}
 
+#### 一维生长流 {#one-dimensional-growth}
+
+考虑一条横截面固定、已经填满细胞的狭槽，左端 $x=0$ 封闭，右端 $x=L$ 可以随生物量移动。模型在某一时刻只让 $0\le x\lt b$ 的橙色区域生长，单位时间的相对长度增长率为 $g_0$。其余蓝色区域停止分裂。固定堆积密度意味着长度为 $\mathrm dx$ 的区段每单位时间增加 $g(x)\mathrm dx$ 的等效长度。这些长度必须由两端的材料流量差释放出去，因而 $v(x+\mathrm dx)-v(x)=g(x)\mathrm dx$。由此
+
+$$
+\frac{\mathrm dv}{\mathrm dx}=g(x),\qquad
+v(x)=\int_0^x g(x')\,\mathrm dx',
+\qquad v(0)=0.
+$$
+
+对这一段局部生长，积分可直接算出
+
+$$
+v(x)=
+\begin{cases}
+g_0x,&0\le x\lt b,\\
+g_0b,&b\le x\le L .
+\end{cases}
+$$
+
+两段在 $x=b$ 处速度连续。蓝色区域内 $g=0$，该区域两端以同样的速度移动，长度不变。右端仍以 $g_0b$ 推进，这个速度由整个生长段的长度生产量给出。如果标记了蓝区内的细胞，短时间内就会看到它们和右端一起移动，尽管这里没有发生分裂。
+
+![一维狭槽里生长段与不分裂段的布局，以及随位置增加后进入平台的材料速度](figures/teaching_growth_strip.svg)
+
+*一维生长流的理想化算例。* A 橙色表示局部生长，蓝色表示停止分裂，左端的固定边界不允许材料流过。B 按正文的分段解计算速度。观察蓝区内的任一点，速度非零且速度梯度为零。图用 $b=0.45L$ 作示意。
+
+若同时采用摩擦闭合 $v=-(1/\gamma)\,\mathrm dp/\mathrm dx$，指定右端压力 $p(L)=p_{\rm ext}$，则 $p(x)-p_{\rm ext}=\gamma\int_x^L v(x')\,\mathrm dx'$。蓝区内有恒定的压降来平衡摩擦。因此，一维速度可以先用守恒直接求出，压力随后确定。二维中同一个体积源可以引起径向和切向两种流量，仅知道速度的散度无法决定局部流向，需要力学与边界条件补足。
+
+#### 酵母菌落中的生长与位移 {#mechanical-transport-measurement}
+
 Giometto、Nelson 和 Murray 用温度改变两株酵母的相对倍增率，再比较其单独铺展与相遇后的结果。夹在快株之间的慢株能以细丝留在前沿，活跃层的宽窄也会改变竞争速度。Kayser 等追踪单细胞，在慢克隆附近测到相关位移。[Giometto 等（2018）](https://doi.org/10.1073/pnas.1809587115) · [Kayser 等（2019）](https://doi.org/10.1038/s41559-018-0734-9)
 
 ![较慢及停止分裂的酵母被相邻快株带向前沿](figures/giometto_2018_fig01.jpg)
@@ -53,7 +83,7 @@ $$
 \qquad \nabla^2p=-\gamma g.
 $$
 
-在暴露边界设 $p=p_{\rm ext}$，以外部压力为零点。若边界随生物量移动，边界法向速度就是 $v_n=\mathbf v\cdot\mathbf n=-\partial_{\mathbf n}p/\gamma$，短时间内沿外法向移动 $v_n\Delta t$。模型将给定的 $g$ 作为输入，平均掉单细胞接触和谱系随机性。[Giometto 等（2018），连续模型与方法](https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/)
+求解时，暴露边缘的压力取外部压力 $p_{\rm ext}$，对应外部法向应力给定，并忽略额外的曲率压差。固壁或对称内边界若无材料通过，则 $\mathbf v\cdot\mathbf n=0$，对应 $\partial_{\mathbf n}p=0$。给定生长场和当时的占据区域，解压力边值问题后，才能得到暴露边缘的法向压降。若边界随生物量移动，它的法向速度就是 $v_n=\mathbf v\cdot\mathbf n=-\partial_{\mathbf n}p/\gamma$，短时间内沿外法向移动 $v_n\Delta t$。模型将给定的 $g$ 作为输入，平均掉单细胞接触和谱系随机性。[Giometto 等（2018），连续模型与方法](https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/)
 
 #### 条带上的前沿速度 {#pressure-strip}
 

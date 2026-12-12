@@ -1,6 +1,6 @@
 """Generate the coordinate and mechanism diagrams used in this series."""
 
-from math import erfc
+from math import comb, erfc
 import sys
 from pathlib import Path
 
@@ -312,6 +312,40 @@ def frontier():
     export(fig, "teaching_frontier_roughness")
 
 
+def frontier_sampling():
+    """One Wright–Fisher draw and its distribution conditioned on the parent deme."""
+    fig, (deme, probability) = plt.subplots(1, 2, figsize=(9.5, 3.6), layout="constrained")
+    n = 10
+    initial = 4
+    outcome = 2
+    f = initial / n
+    diagram(deme, "(a) One possible generation", (0, 10.8), (0, 5.9))
+
+    for height, count, label in (
+        (4.35, initial, "Parents"),
+        (1.55, outcome, "Offspring"),
+    ):
+        deme.text(.35, height + .67, label, color=INK)
+        for i in range(n):
+            deme.add_patch(Circle((.65 + i, height), .31,
+                                  facecolor=BLUE if i < count else ORANGE))
+        deme.text(.35, height - .86, f"{count} type A", color=BLUE)
+        deme.text(5.35, height - .86, f"{n - count} type B", color=ORANGE)
+    deme.set_aspect("equal")
+
+    counts = np.arange(n + 1)
+    mass = np.array([comb(n, int(k)) * f ** k * (1 - f) ** (n - k) for k in counts])
+    probability.bar(counts, mass, color=BLUE, width=.72, alpha=.9)
+    probability.axvline(initial, color=INK, ls="--", lw=1.6, label="Expected count")
+    probability.scatter(outcome, mass[outcome], color="white", edgecolor=GREEN,
+                        linewidth=2.2, s=70, zorder=4, label="Example draw")
+    probability.set_title("(b) Distribution over repeated draws", loc="left")
+    probability.set(xlabel="Number of type A offspring", ylabel="Probability",
+                    ylim=(0, .32), xticks=np.arange(0, n + 1, 2), yticks=[0, .1, .2, .3])
+    probability.legend(loc="upper right", fontsize=10)
+    export(fig, "teaching_frontier_sampling")
+
+
 def ecology():
     fig=plt.figure(figsize=(10.1,5.15),layout="constrained")
     grid=fig.add_gridspec(2,2,height_ratios=(1,1.45))
@@ -408,6 +442,41 @@ def metabolites():
     selection.set(ylim=(-.039, .039), yticks=[-.03, 0, .03],
                   ylabel=r"$f(1-f)\Delta w/P$", xlabel=r"Tangential position $s/L_b$")
     export(fig, "teaching_metabolites")
+
+
+def growth_strip():
+    """Instantaneous displacement in a filled channel with a closed inner end."""
+    fig, (channel, profile) = plt.subplots(
+        2, 1, figsize=(7.5, 4.2), sharex=True, layout="constrained",
+        gridspec_kw={"height_ratios": [1, 1.3]},
+    )
+    edge = .45  # b/L, the fraction of the channel occupied by the growing region.
+    diagram(channel, "(a) Growth in a filled channel", (-.025, 1.025), (0, 1.15))
+    channel.add_patch(Rectangle((0, .26), edge, .47, facecolor=ORANGE_FILL))
+    channel.add_patch(Rectangle((edge, .26), 1 - edge, .47, facecolor=BLUE_FILL))
+    channel.hlines([.26, .73], 0, 1, color=INK, lw=1.2)
+    channel.vlines(0, .19, .80, color=INK, lw=3)
+    channel.vlines(1, .26, .73, color=BLUE, ls="--", lw=1.5)
+    channel.vlines(edge, .26, .73, color=GRAY, ls=":", lw=1.3)
+    channel.text(edge / 2, .84, r"Growing: $g=g_0$", ha="center", color=ORANGE)
+    channel.text((1 + edge) / 2, .84, r"Nondividing: $g=0$", ha="center", color=BLUE)
+    for x in (.12, .30, .53, .70, .87):
+        speed = min(x / edge, 1)
+        color = ORANGE if x < edge else BLUE
+        arrow(channel, (x, .50), (x + .105 * speed, .50), color=color)
+    channel.text(0, .08, "Fixed wall", ha="left")
+    channel.text(1, .08, "Free edge", ha="right")
+
+    profile.set_title("(b) Material velocity", loc="left")
+    profile.axvspan(0, edge, color=ORANGE_FILL, zorder=0)
+    profile.axvspan(edge, 1, color=BLUE_FILL, zorder=0)
+    profile.plot([0, edge, 1], [0, 1, 1], color=INK)
+    profile.axvline(edge, color=GRAY, ls=":", lw=1.2)
+    profile.set(xlim=(-.025, 1.025), ylim=(-.05, 1.15),
+                xticks=[0, edge, 1], xticklabels=["0", r"$b/L$", "1"],
+                yticks=[0, .5, 1], xlabel=r"Position $x/L$", ylabel=r"$v/(g_0 b)$")
+    profile.text(.72, .72, r"$v=g_0 b$", color=BLUE, ha="center")
+    export(fig, "teaching_growth_strip")
 
 
 def pressure():
@@ -712,6 +781,6 @@ def joint_observations():
 if __name__ == "__main__":
     configure_style()
     for draw in (coordinates, fisher_selection, fisher_migration, fisher, fisher_packet, frontier,
-                 ecology, ecology_selection, metabolites, contact, pressure, depth, shape,
+                 frontier_sampling, ecology, ecology_selection, metabolites, contact, growth_strip, pressure, depth, shape,
                  shape_regimes, synthesis, joint_observations):
         draw()

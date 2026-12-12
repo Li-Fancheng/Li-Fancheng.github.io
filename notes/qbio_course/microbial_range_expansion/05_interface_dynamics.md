@@ -44,7 +44,21 @@ $$
 
 $h_t$ 在固定 $s$ 处测量。令 $\mathcal K=\nabla\cdot\mathbf n=-h_{ss}/(1+h_s^2)^{3/2}$ 为有符号曲率，凸出的前沿处 $\mathcal K\gt0$。最简单的曲率平滑取 $v_n=v_0+\alpha f-D_h\mathcal K$，使凸起法向速度减小。令 $|h_s|\ll1$，保留 $h_s^2$、线性曲率和一阶速度差，舍去 $\alpha f h_s^2$ 等混合高阶项。由此得到 $h_t\simeq v_0+\alpha f+v_0h_s^2/2+D_hh_{ss}$。在横向输运中，最低阶为 $u_s\simeq-v_0h_s$。
 
-若只随轮廓运动，比例 $f(s(t),t)$ 沿轨迹保持不变。加入沿真实弧长 $\ell$ 的有效混合，以及局部增长率差 $\sigma(f)$ 后，物质导数满足
+#### 纯几何输运的极限 {#passive-front-advection}
+
+先忽略局部选择和沿前沿混合。在 Swartz 模型的运动学假设下，标记随局部法向运动，沿轨迹的比例 $f(s(t),t)$ 保持不变。展开物质导数，并取切向速度的最低阶，
+
+$$
+0=\frac{\mathrm d}{\mathrm dt}f(s(t),t)=\partial_t f+u_s\partial_s f,
+\qquad
+\partial_t f\simeq v_0 h_s f_s .
+$$
+
+例如，图 A 中的正斜率让标记沿 $s$ 向左移。在一段近似恒定斜率 $q=h_s\gt0$ 的前沿上，初始比例 $f_{\rm init}(s)$ 的解是 $f_{\rm init}(s+v_0 qt)$。初始在 $s=s_0$ 的颜色过渡会到达 $s_0-v_0qt$。如果翻转坡度，位移反号。这个算例中的比例改变来自已有剖面的平移，在 $f_s=0$ 的区域不会产生新的组成差异。
+
+#### 加入扩散与竞争 {#coupled-front-dynamics}
+
+加入沿真实弧长 $\ell$ 的有效混合，以及局部增长率差 $\sigma(f)$ 后，物质导数满足
 
 $$
 \partial_t f+u_s\partial_s f
@@ -96,11 +110,28 @@ u_{\rm geom}=\frac{|s|}{t}=\sqrt{2\alpha(v_0+\alpha)}
 \simeq \sqrt{2\alpha v_0}\qquad (\alpha\ll v_0).
 $$
 
-若使用完整圆弧，[等时几何](02_frontier.md#equal-time-optics)给出 $\sqrt{(v_0+\alpha)^2-v_0^2}$。抛物线近似与圆弧结果都以 $\sqrt{2\alpha v_0}$ 为首阶。对稀薄端处在平直前沿上的拉动波，速度由局部竞争决定。令几何速度等于 $u_F$，得到转变点 $\alpha_c\simeq 2D_s\sigma(0)/v_0$。[Swartz 等（2023），式 3、脚注 1、Fig. 2–3](https://www.mit.edu/~kardar/research/seminars/RangeX/papers/Swartz.pdf#page=3)
+若使用完整圆弧，[等时几何](02_frontier.md#equal-time-optics)给出 $\sqrt{(v_0+\alpha)^2-v_0^2}$。抛物线近似与圆弧结果都以 $\sqrt{2\alpha v_0}$ 为首阶。
+
+#### 斜坡什么时候能跟上组成边界 {#pulled-front-regimes}
+
+观察右侧的组成边界，令其沿 $s$ 方向以 $u$ 前进。假设边界后方被变异株占据，且近边界有一个恒定斜率 $q$ 的斜面。用随边界的变量 $\xi=s-ut$ 写高度 $h=v_0t+\mathcal H(\xi)$。在斜面上 $f\simeq1$、$\mathcal H'=q$、$\mathcal H''=0$。代入高度方程，
+
+$$
+-uq=\alpha+\frac{v_0}{2}q^2,\qquad
+q=\frac{-u+\sqrt{u^2-2v_0\alpha}}{v_0}.
+$$
+
+取在 $\alpha=0$ 时连续回到平面的根。若组成波尾仍位于近乎平直的祖先前沿，拉动波选择 $u=u_F$。对于 $\alpha\lt0$，右侧边缘的 $q\gt0$，左右对称形成凹口。若 $0\lt\alpha\lt u_F^2/(2v_0)$，右侧 $q\lt0$，中央弧顶与两侧近直斜面形成复合凸起。超过 $\alpha_c=u_F^2/(2v_0)$ 时，给定 $u_F$ 的斜面解不再有实根。圆弧与祖先平面相交的位置可传播得更快，这时弧形延伸到组成边界，速度由几何关系确定。这个推导适用于图中拉动波的近似，图 2 的数值结果用各时刻的组成剖面单独测 $u$，并用高度场辨认相应形态。[Swartz 等（2023），式 3、脚注 1、Fig. 2–3](https://www.mit.edu/~kardar/research/seminars/RangeX/papers/Swartz.pdf#page=3)
 
 ### 推动波与双稳态竞争 {#pushed-interface}
 
-Swartz 的另一组模型取 $\sigma(f)=\sigma_1(f-f_0)$。先看 $\alpha=0$ 的平坦情形，以 $F(s-u_0t)$ 表示从 1 落到 0 的剖面。若试 $F'=-kF(1-F)$，代进 $D_s F''+u_0F'+\sigma_1 F(1-F)(F-f_0)=0$，比较 $F$ 的一次项和常数项，得到
+Swartz 的另一组模型取 $\sigma(f)=\sigma_1(f-f_0)$。先看 $\alpha=0$ 的平坦情形，以 $F(s-u_0t)$ 表示从 1 落到 0 的剖面。若试 $F'=-kF(1-F)$，代进 $D_s F''+u_0F'+\sigma_1 F(1-F)(F-f_0)=0$，可用 $F''=k^2F(1-F)(1-2F)$。在 $0\lt F\lt1$ 的波体中除以 $F(1-F)$ 后得到
+
+$$
+(D_s k^2-u_0k-\sigma_1 f_0)+(\sigma_1-2D_s k^2)F=0.
+$$
+
+常数项和一次项分别为零，于是
 
 $$
 k=\sqrt{\frac{\sigma_1}{2D_s}},\qquad
@@ -118,7 +149,18 @@ $$
 N=N_A+N_B,\qquad f=N_A/N,\qquad h=\frac{2\nu}{\lambda_h}\ln(N/N_\star).
 $$
 
-$N_\star$ 是常数参考量。总场满足 $N_t=\nu N_{ss}+(g_B+\sigma_0 f)N$。写成 $h$ 时，用 $N_{ss}/N=(\ln N)_{ss}+[(\ln N)_s]^2$，所以出现斜率平方。对 $f$ 求导时，$N_A=fN$ 的二阶导产生交叉项 $2\nu(\ln N)_s f_s$。减掉祖先的常数增长后两式成为
+$N_\star$ 是常数参考量。把两个线性方程相加，得到 $N_t=\nu N_{ss}+(g_B+\sigma_0 f)N$。令 $Q=\ln(N/N_\star)$。对数的时间导数为 $Q_t=N_t/N$，而 $N_{ss}/N=Q_{ss}+Q_s^2$。把 $g_Bt$ 从 $Q$ 中减去就相当于减掉祖先的匀速高度。乘以 $2\nu/\lambda_h$ 后，$Q_s^2$ 的系数变成 $\lambda_h/2$。
+
+比例方程需要消去共同背景增长。用 $f_t=((N_A)_t-fN_t)/N$，并把 $N_A=fN$ 代入扩散项，
+
+$$
+\frac{(fN)_{ss}-fN_{ss}}{N}
+=f_{ss}+2Q_s f_s,\qquad
+\frac{g_A N_A-f(g_A N_A+g_B N_B)}{N}
+=\sigma_0 f(1-f).
+$$
+
+由 $Q_s=(\lambda_h/2\nu)h_s$，交叉扩散项变成 $\lambda_h h_s f_s$。将两条变换后的方程写在一起，
 
 $$
 \begin{aligned}
@@ -128,6 +170,22 @@ f_t&=\nu f_{ss}+\lambda_h h_s f_s+\sigma_0 f(1-f).
 $$
 
 对数变换将[频率方程的密度梯度项](03_ecology.md#ecological-wave-splitting)写成形态平流。可解情形要求 $D_h=D_s=\nu$、$\alpha=2\nu\sigma_0/\lambda_h$，并省略两类噪声。取各向同性参数 $\lambda_h=v_0$ 后，$2\sqrt{\nu\sigma_0}=\sqrt{2\alpha v_0}$，即线性入侵速度与首阶几何速度相等。[Eraso 与 Kardar（2026），§ 3，式 15–28](https://arxiv.org/html/2604.01187v3#S3)
+
+这个变换也给出一个初值算例。取去掉背景增长后的 $N_B(s,0)=1$、$N_A(s,0)=M\delta(s)$。第一个场保持为 1，第二个场则是带指数增长的热核
+
+$$
+N_A(s,t)=\frac{M}{\sqrt{4\pi\nu t}}
+\exp\!\left(\sigma_0t-\frac{s^2}{4\nu t}\right).
+$$
+
+用 $f=1/2$ 标记右侧组成前沿，条件是 $N_A=N_B=1$。当种子已增长到足以形成这个阈值时，对热核取对数得到
+
+$$
+\sigma_0t-\frac{s_{1/2}^2}{4\nu t}
+=\frac12\ln\!\left(\frac{4\pi\nu t}{M^2}\right).
+$$
+
+右边是 $O(\ln t)$，所以领先阶传播速度为 $2\sqrt{\nu\sigma_0}$。在这个解附近令 $s_{1/2}=2\sqrt{\nu\sigma_0}\,t+\delta s$，左端领先的修正为 $-\sqrt{\sigma_0/\nu}\,\delta s$。因而 $\delta s\simeq-\tfrac12\sqrt{\nu/\sigma_0}\ln(4\pi\nu t/M^2)$。这个系数来自线性热核的振幅，适用于此处可解的耦合模型。[Fisher–KPP 附录](fisher_kpp_advanced.md#front-transient)中的标量行波还受波尾与饱和区匹配的约束。[Eraso 与 Kardar（2026），§ 3.2](https://arxiv.org/html/2604.01187v3#S3.SS2)
 
 原论文 Fig. 6 从预先起伏的轮廓出发。局部增长率较低的深色区域仍能部分留在前沿，因为它最初占据一个高度峰。在 Cole–Hopf 变量中，各峰线性扩散，$h$ 为总场的对数。少数峰主导总场时，$h$ 近似为多条抛物线的上包络。峰的相对贡献随时间变化，交点随之移动，部分区域会缩窄并退出前沿。[Eraso 与 Kardar（2026），原文 Fig. 6 及式 31–34](https://arxiv.org/html/2604.01187v3#S3.F6)
 
