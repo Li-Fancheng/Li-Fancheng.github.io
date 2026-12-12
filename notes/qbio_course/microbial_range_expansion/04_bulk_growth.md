@@ -1,4 +1,4 @@
-# 菌落生长与机械输运
+# Growth Mechanics and Biomass Transport
 ## 细胞接触、连续压力与生物膜深度模型
 
 **坐标**　材料速度 $\mathbf v$ 可有沿径向 $r$ 和切向 $s$ 的分量。生物膜的深度坐标为 $z$，轮廓的法向速度记为 $v_n$。
@@ -33,18 +33,41 @@ Giometto、Nelson 和 Murray 用温度改变两株酵母的相对倍增率，再
 
 图 1A2 的蓝色慢株夹在两侧黄色快株之间，仍接触外缘。B、C 相隔 8.2 小时，紫红色温敏株在这段时间内停止增殖，青色株继续生长。C1 中的紫红细丝及其邻区仍向外位移。这是邻近生长产生机械输运的证据。[Giometto 等（2018），原文 Fig. 1 B–C](https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/figure/fig01/)
 
-取一个随细胞移动的小区域，面积为 $A_\Omega(t)$。二维近似下定义 $g=A_\Omega^{-1}dA_\Omega/dt$，在三维则用相对体积增长率，单位同为 $\mathrm{time}^{-1}$。近似恒定的堆积密度让新增生物量表现为面积增加。沿边界积分 $\mathbf v\cdot\mathbf n$，再把面积缩小，给出 $\nabla\cdot\mathbf v=g$。拥挤细胞间的有效压力 $p$ 传递推挤，压力梯度与基底拖曳在过阻尼近似下平衡。取均匀摩擦系数 $\gamma$，
+#### 从生物量守恒到压力方程 {#pressure-balance}
+
+令 $\rho$ 为二维模型中单位面积内的生物量，$\mathbf v$ 为生物量平均速度，$g$ 为单位现有生物量的净生产速率。对固定区域，质量变化等于区域内的生产减去流出区域的净通量。取局部极限得
 
 $$
-\nabla\cdot\mathbf v=g,\qquad
-\mathbf v=-\frac{1}{\gamma}\nabla p
-\quad\Longrightarrow\quad
-\nabla^2p=-\gamma g.
+\partial_t\rho+\nabla\cdot(\rho\mathbf v)=\rho g,
+\qquad
+(\partial_t+\mathbf v\cdot\nabla)\rho
+=\rho\big(g-\nabla\cdot\mathbf v\big).
 $$
 
-先在暴露边缘设 $p=p_{\rm ext}$，以外部压力为零点。再从解出的法向压降得到 $v_n=-\partial_{\mathbf n}p/\gamma$。边界在短时间内因此移动 $v_n\Delta t$。章首条带的内侧反射与横向周期条件是为图设定的，论文求解的是不断变形的菌落边界。[Giometto 等（2018），方程与方法](https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/)
+致密近似取 $\rho$ 恒定，所以 $\nabla\cdot\mathbf v=g$。等价地，随材料运动的面积元满足 $\dot A_\Omega/A_\Omega=g$。即便某处 $g=0$，局部速度仍可以非零，只要求进出该处的净体积通量平衡。
 
-若只剩一条独立直列且内侧无通量，体积守恒直接给 $v_n=\int g\,dr$，对应机制图 D 的虚线基准。在相连的材料中，$p$ 由整个生长区共同决定，所以慢区的前沿位移还可来自邻居的生长。模型平均掉单细胞接触与谱系随机性，并将给定的 $g$ 作为输入。
+力学闭合近似为各向同性压应力 $-p\mathbf I$。应力的散度是压力梯度力 $-\nabla p$，基底拖曳力密度为 $-\gamma\mathbf v$。在过阻尼极限下两者相加为零。取均匀的 $\gamma$，代入体积守恒，
+
+$$
+\mathbf v=-\frac{1}{\gamma}\nabla p,
+\qquad \nabla^2p=-\gamma g.
+$$
+
+在暴露边界设 $p=p_{\rm ext}$，以外部压力为零点。若边界随生物量移动，边界法向速度就是 $v_n=\mathbf v\cdot\mathbf n=-\partial_{\mathbf n}p/\gamma$，短时间内沿外法向移动 $v_n\Delta t$。模型将给定的 $g$ 作为输入，平均掉单细胞接触和谱系随机性。[Giometto 等（2018），连续模型与方法](https://pmc.ncbi.nlm.nih.gov/articles/PMC6233111/)
+
+#### 条带上的前沿速度 {#pressure-strip}
+
+章首 A–D 的算例取内侧无通量、沿前沿周期、外缘为零压。令 $y$ 从条带内侧起算，外缘为 $y=L$。若各列独立，守恒退化为 $\partial_y v_y=g$，积分得到 $v_n(s)=\int_0^L g(s,y)\,dy$，即 D 中虚线使用的速度。
+
+若各列共享压力场，对切向坐标 $s$ 做傅里叶分解，波数 $k$ 的压力满足 $p_k''-k^2p_k=-\gamma g_k$、$p_k'(0)=p_k(L)=0$。乘以 $\cosh(ky)$ 后沿 $y$ 积分，两次分部积分只留下外缘的导数项，因而
+
+$$
+v_{n,k}
+=-\frac{p_k'(L)}{\gamma}
+=\int_0^L\frac{\cosh(ky)}{\cosh(kL)}\,g_k(y)\,dy.
+$$
+
+$k=0$ 时权重为 1，平均推进速度守恒。$k\ne0$ 时权重在内侧小于 1，越靠内的短波生长差异越不容易传到前沿。因此 A 中央的低增长带，对应 D 中幅度较小的位移凹陷。B 的压力场决定 C 中的速度矢量，D 只取外缘处的法向分量。
 
 ![宽和窄的活跃层下，扇区开角随半径变化的实验数据和模型曲线](figures/giometto_2018_fig04.jpg)
 

@@ -1,5 +1,5 @@
 ---
-title: "扩张前沿的漂变与扇区"
+title: "Genetic Drift and Sector Formation"
 subtitle: "2007–2012 · 有效前沿种群、边界游走与等时几何"
 date: 2026-12-10
 summary: "荧光标记的空间分离、前沿踏脚石模型与等时扇区几何。"

@@ -1,5 +1,5 @@
 ---
-title: "营养输运、材料位移与谱系"
+title: "Discussion and Open Questions"
 subtitle: "研究问题与理论适用范围"
 date: 2026-12-10
 summary: "营养、局部分裂、材料位移、前沿轮廓和谱系的同步观测。"

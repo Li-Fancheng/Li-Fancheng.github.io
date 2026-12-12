@@ -351,65 +351,62 @@ def ecology():
     export(fig, "teaching_ecology")
 
 
+def metabolite_profile(position, reach):
+    """Convolve the smooth A fraction with the normalized exponential kernel."""
+    spacing = position[1] - position[0]
+    # Extend the source by twelve decay lengths on both sides of the plotted window.
+    half_width = int(np.ceil(12 * reach / spacing))
+    offsets = spacing * np.arange(-half_width, half_width + 1)
+    kernel = np.exp(-np.abs(offsets) / reach)
+    padded = position[0] + spacing * np.arange(-half_width, position.size + half_width)
+    fraction = (1 - np.tanh(padded)) / 2
+    return np.convolve(fraction, kernel / kernel.sum(), mode="valid")
+
+
 def metabolites():
-    fig, axes=plt.subplots(5,1,figsize=(8.5,9.25),sharex=True,layout="constrained")
-    x=np.linspace(-15,15,701)
-    lb,ln,ld=1,3,14.8
-    f=(1-np.tanh(x/lb))/2
-    a_conc=np.where(x<=0,1-.5*np.exp(x/ln),.5*np.exp(-x/ln))
-    b_conc=1-a_conc
-    contrast=b_conc-a_conc
-    for ax in axes:
-        ax.axvspan(-lb/2,lb/2,color=GREEN_FILL)
-        ax.axvline(0,color=GRAY,ls=":",lw=.9)
-    a,b,c,d,e=axes
-    a.plot(x,f,color=BLUE)
-    a.plot(x,1-f,color=ORANGE)
-    a.text(-9,.59,r"Type A ($f_A$)",ha="center",color=BLUE)
-    a.text(9,.59,r"Type B ($f_B$)",ha="center",color=ORANGE)
-    a.annotate("",(ld,.32),(0,.32),arrowprops={"arrowstyle":"<->","color":INK})
-    a.text(ld*.49,.39,r"$L_d$",ha="center")
-    a.annotate("",(lb/2,1.07),(-lb/2,1.07),arrowprops={"arrowstyle":"|-|","color":GREEN})
-    a.text(1.0,1.09,r"$L_b$",ha="left",color=GREEN)
-    a.set(ylim=(0,1.33),ylabel="Fraction")
-    a.text(-13,1.16,r"$L_b\ll L_n\ll L_d$",color=GREEN)
-    a.set_title("(a) A and B overlap in a narrow band",loc="left")
+    fig, (cells, concentration, fitness, selection) = plt.subplots(
+        4, 1, figsize=(7.2, 8), sharex=True, layout="constrained"
+    )
+    # Distances are in L_b and concentrations in P = p/d.
+    s = np.linspace(-12, 12, 961)
+    fraction = (1 - np.tanh(s)) / 2
+    overlap = fraction * (1 - fraction)
+    short_reach, long_reach = 3, 6
+    c_a = metabolite_profile(s, short_reach)
+    c_b = 1 - c_a
+    difference = c_b - c_a
+    wide_difference = 1 - 2 * metabolite_profile(s, long_reach)
 
-    for source,color in ((-4,BLUE),(4,ORANGE)):
-        b.plot(x,np.exp(-abs(x-source)/ln),color=color)
-        b.axvline(source,ymax=.86,ls=":",color=color,lw=1)
-    b.annotate("",(-4,.24),(-4-ln,.24),arrowprops={"arrowstyle":"<->","color":BLUE})
-    b.text(-5.5,.075,r"$L_n=\sqrt{D_M/d}$",ha="center",color=BLUE)
-    b.set(ylim=(0,1.12),ylabel=r"$J/J(0)$")
-    b.set_title("(b) Each source contributes an exponential kernel",loc="left")
+    for ax in (cells, concentration, fitness, selection):
+        ax.axvspan(-1, 1, color=GREEN_FILL, zorder=0)
+        ax.axvline(0, color=GRAY, lw=.8, ls=":", zorder=1)
+        ax.set(xlim=(-12, 12), xticks=[-10, -5, 0, 5, 10])
+    for ax in (fitness, selection):
+        ax.axhline(0, color=GRAY, lw=.8, zorder=1)
 
-    c.plot(x,a_conc,color=BLUE,label=r"$c_A/P$")
-    c.plot(x,b_conc,color=ORANGE,label=r"$c_B/P$")
-    c.set(ylim=(0,1.13),ylabel="Concentration / P")
-    c.legend(ncols=2,loc="center right",fontsize=10)
-    c.set_title("(c) Sum the contributions from both domains",loc="left")
+    cells.set_title("(a) Local cell fractions", loc="left")
+    cells.plot(s, fraction, color=BLUE, label=r"A: $f$")
+    cells.plot(s, 1 - fraction, color=ORANGE, label=r"B: $1-f$")
+    cells.set(ylim=(-.04, 1.04), yticks=[0, .5, 1], ylabel="Fraction")
+    cells.legend(loc="center left", fontsize=11, ncols=2)
 
-    d.plot(x,contrast,color=INK,label=r"Shown in (c): $L_n=3L_b$")
-    wide_contrast=np.sign(x)*(1-np.exp(-abs(x)/(2*ln)))
-    d.plot(x,wide_contrast,color=ORANGE,ls="--",label=r"Broader kernel: $L_n=6L_b$")
-    d.legend(loc="lower right",fontsize=9.5)
-    narrow=abs(x)<=lb/2
-    d.plot(x[narrow],(x/ln)[narrow],color=GREEN,ls="--",lw=2)
-    d.axhline(0,color=GRAY,ls=":",lw=.8)
-    d.text(-13,.52,r"Near contact: $\Delta w\simeq Ps/L_n$",color=GREEN)
-    d.set(ylim=(-1.04,1.08),ylabel=r"$(w_A-w_B)/P$")
-    d.set_title("(d) Fitness contrast changes slowly inside the band",loc="left")
+    concentration.set_title("(b) Metabolite profiles", loc="left")
+    concentration.plot(s, c_a, color=BLUE, label=r"$c_A/P$")
+    concentration.plot(s, c_b, color=ORANGE, label=r"$c_B/P$")
+    concentration.set(ylim=(-.04, 1.04), yticks=[0, .5, 1], ylabel=r"Concentration / $P$")
+    concentration.legend(loc="center left", fontsize=11, ncols=2, title=r"$L_n=3L_b$")
 
-    overlap=f*(1-f)
-    e.plot(x,overlap,ls=":",color=GREEN,label=r"Overlap $f_A(1-f_A)$")
-    e.plot(x,overlap*contrast,color=INK,label=r"Selection $f_A(1-f_A)\Delta w/P$")
-    e.axhline(0,color=GRAY,ls=":",lw=.8)
-    e.plot(x,overlap*wide_contrast,color=ORANGE,ls="--",lw=1.6)
-    e.set(xlim=(-ld,ld),ylim=(-.065,.32),xlabel=r"Tangential coordinate $s$ (in units of $L_b$)",
-          ylabel="Overlap / response")
-    e.set_title("(e) Selection acts where both cell types occur",loc="left")
-    e.legend(loc="upper right",fontsize=10)
-    e.text(4.0,.095,"Dashed: weaker response",color=ORANGE,fontsize=10)
+    fitness.set_title("(c) Fitness difference", loc="left")
+    fitness.plot(s, difference, color=INK, label=r"$L_n=3L_b$")
+    fitness.plot(s, wide_difference, color=GREEN, ls="--", label=r"$L_n=6L_b$")
+    fitness.set(ylim=(-1.03, 1.03), yticks=[-1, 0, 1], ylabel=r"$\Delta w/P$")
+    fitness.legend(loc="upper left", fontsize=11, ncols=2)
+
+    selection.set_title("(d) Selection on frequency", loc="left")
+    selection.plot(s, overlap * difference, color=INK)
+    selection.plot(s, overlap * wide_difference, color=GREEN, ls="--")
+    selection.set(ylim=(-.039, .039), yticks=[-.03, 0, .03],
+                  ylabel=r"$f(1-f)\Delta w/P$", xlabel=r"Tangential position $s/L_b$")
     export(fig, "teaching_metabolites")
 
 

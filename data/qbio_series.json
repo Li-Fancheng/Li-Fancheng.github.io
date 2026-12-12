@@ -141,7 +141,7 @@
     "parts": [
       {
         "slug": "fisher_kpp",
-        "title": "Fisher–KPP 方程",
+        "title": "Fisher–KPP and Traveling Waves",
         "summary": "由局部增长和短程迁移推导反应扩散方程，再用波尾与热核计算局部接种的传播速度。",
         "kind": "正文与推导",
         "main_reading_minutes": 11,
@@ -149,39 +149,39 @@
       },
       {
         "slug": "frontier",
-        "title": "扩张前沿的漂变与扇区",
+        "title": "Genetic Drift and Sector Formation",
         "summary": "荧光标记的空间分离、前沿踏脚石模型与等时扇区几何。",
         "kind": "2007–2012",
-        "main_reading_minutes": 10,
+        "main_reading_minutes": 12,
         "source": "microbial_range_expansion/02_frontier.md"
       },
       {
         "slug": "ecology",
-        "title": "互利作用与扩张前沿的生态动力学",
+        "title": "Ecological Interactions and Range Expansion",
         "summary": "频率依赖选择、扩散介导的非局部互利、总密度波与组成波的分离。",
         "kind": "2011–2015",
-        "main_reading_minutes": 11,
+        "main_reading_minutes": 13,
         "source": "microbial_range_expansion/03_ecology.md"
       },
       {
         "slug": "mechanics_and_shape",
-        "title": "菌落生长与机械输运",
+        "title": "Growth Mechanics and Biomass Transport",
         "summary": "细胞分裂和接触推挤、连续压力场与生物膜的深度输运。",
         "kind": "生长力学",
-        "main_reading_minutes": 10,
+        "main_reading_minutes": 11,
         "source": "microbial_range_expansion/04_bulk_growth.md"
       },
       {
         "slug": "interface_dynamics",
-        "title": "前沿形态与谱系动力学",
+        "title": "Front Morphology and Competition",
         "summary": "局部法线、几何横移与 KPZ–Fisher 方程中的前沿竞争。",
         "kind": "界面统计物理",
-        "main_reading_minutes": 9,
+        "main_reading_minutes": 10,
         "source": "microbial_range_expansion/05_interface_dynamics.md"
       },
       {
         "slug": "epilogue",
-        "title": "营养输运、材料位移与谱系",
+        "title": "Discussion and Open Questions",
         "summary": "营养、局部分裂、材料位移、前沿轮廓和谱系的同步观测。",
         "kind": "研究问题",
         "main_reading_minutes": 5,

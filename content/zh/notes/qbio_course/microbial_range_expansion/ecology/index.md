@@ -1,5 +1,5 @@
 ---
-title: "互利作用与扩张前沿的生态动力学"
+title: "Ecological Interactions and Range Expansion"
 subtitle: "2011–2015 · 局部选择、代谢物扩散与传播波分离"
 date: 2026-12-10
 summary: "频率依赖选择、扩散介导的非局部互利、总密度波与组成波的分离。"

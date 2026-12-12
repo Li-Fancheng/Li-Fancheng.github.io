@@ -1,4 +1,4 @@
-# Fisher–KPP 方程
+# Fisher–KPP and Traveling Waves
 ## 反应扩散、行波与波速选择
 
 **坐标**　$x$ 沿培养基平面的径向 $r$，$\xi=x-ct$ 是随波坐标。模型不解析垂直深度 $z$。
@@ -179,7 +179,13 @@ v(x,t)=\frac{1}{\sqrt{4\pi D_ct}}
 \exp\!\left(g_0t-\frac{x^2}{4D_ct}\right).
 $$
 
-沿 $x=ct$，热核的指数为 $(g_0-c^2/(4D_c))t$。若 $c\gt c_*$，高斯尾部的衰减超过局部增殖，$v(ct,t)$ 趋零。若 $0\lt c\lt c_*$，线性解在该位置增长。平衡条件 $g_0=c^2/(4D_c)$ 给出 $c_*$。纯扩散的高斯宽度仍按 $\sqrt{D_ct}$ 增长，局部增殖使固定密度的位置推进到 $O(t)$。[van Saarloos（2003），§§ 2.1–2.3](https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/vansaarloos.pdf)
+在 $x=ct$ 处，指数因子为
+
+$$
+\exp\!\left[\left(g_0-\frac{c^2}{4D_c}\right)t\right].
+$$
+
+若 $c\gt c_*$，远处密度随时间衰减。若 $0\lt c\lt c_*$，线性解随时间增长。两项平衡时 $g_0=c^2/(4D_c)$，给出 $c_*=2\sqrt{D_cg_0}$。此时热核仍有 $t^{-1/2}$ 的前因子，平衡条件确定的是阈值位置的领先阶速度。纯扩散的宽度按 $\sqrt{D_ct}$ 增长，局部增殖使固定密度的位置推进到 $O(t)$。[van Saarloos（2003），§§ 2.1–2.3](https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/vansaarloos.pdf)
 
 ### 4.2 速度上下界的物理依据 {#fisher-selection-picture}
 

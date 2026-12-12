@@ -1,4 +1,4 @@
-# 前沿形态与谱系动力学
+# Front Morphology and Competition
 ## 粗糙界面、KPZ–Fisher 耦合与 Cole–Hopf 变换
 
 **坐标**　$h(s,t)$ 为俯视平面内的径向推进量，$s$ 沿平均前沿。垂直剖面以 $z$ 为坐标，膜厚记为 $H_{\mathrm{bio}}$。
@@ -35,14 +35,25 @@ Swartz、Lee、Kardar 和 Korolev（2023）采用富营养固体表面上的平�
 
 ### 法向推进与横向平流 {#normal-projection}
 
-在局部截面 $(s,r)$ 中把轮廓写成 $r=h(s,t)$。它的外法线是 $\mathbf n=(-h_s,1)/\sqrt{1+h_s^2}$。对于以速度 $v_n\mathbf n$ 移动的轮廓点，横向速度和径向速度分别为 $u_s=-v_nh_s/\sqrt{1+h_s^2}$、$\dot r=v_n/\sqrt{1+h_s^2}$。再对 $r=h(s(t),t)$ 求导，
+在俯视平面 $(s,r)$ 中将轮廓写成 $r=h(s,t)$。这里 $s$ 是沿参考前沿的投影坐标。轮廓切向量为 $(1,h_s)$，向外单位法线为 $\mathbf n=(-h_s,1)/\sqrt{1+h_s^2}$。对于以速度 $v_n\mathbf n$ 移动的轮廓点，沿 $s$ 的投影速度是 $u_s=-v_n h_s/\sqrt{1+h_s^2}$，径向分量为 $\dot r=v_n/\sqrt{1+h_s^2}$。用链式法则对 $r=h(s(t),t)$ 求导，
 
 $$
-\dot r=h_t+h_s u_s,\qquad
+\dot r=h_t+h_su_s,\qquad
 h_t=\dot r-h_su_s=v_n\sqrt{1+h_s^2}.
 $$
 
-$h_t$ 是固定 $s$ 的推进率，$\dot r$ 是随法线移动的点的径向速度。把 $v_n$ 近似写成 $v_0+\alpha f$，小斜率展开给 $h_t\simeq v_0+\alpha f+v_0 h_s^2/2$，这里舍去 $\alpha f h_s^2$ 等交叉高阶项。同时 $u_s\simeq-v_0h_s$。当一个细胞带着标记随轮廓移动，组成的物质导数是 $\partial_t f+u_s f_s$。令它等于沿边缘混合与局部繁殖，再给轮廓加上曲率平滑，就得到
+$h_t$ 在固定 $s$ 处测量。令 $\mathcal K=\nabla\cdot\mathbf n=-h_{ss}/(1+h_s^2)^{3/2}$ 为有符号曲率，凸出的前沿处 $\mathcal K\gt0$。最简单的曲率平滑取 $v_n=v_0+\alpha f-D_h\mathcal K$，使凸起法向速度减小。令 $|h_s|\ll1$，保留 $h_s^2$、线性曲率和一阶速度差，舍去 $\alpha f h_s^2$ 等混合高阶项。由此得到 $h_t\simeq v_0+\alpha f+v_0h_s^2/2+D_hh_{ss}$。在横向输运中，最低阶为 $u_s\simeq-v_0h_s$。
+
+若只随轮廓运动，比例 $f(s(t),t)$ 沿轨迹保持不变。加入沿真实弧长 $\ell$ 的有效混合，以及局部增长率差 $\sigma(f)$ 后，物质导数满足
+
+$$
+\partial_t f+u_s\partial_s f
+=D_s\partial_\ell^2 f+\sigma(f)f(1-f),
+\qquad
+\partial_\ell=(1+h_s^2)^{-1/2}\partial_s .
+$$
+
+对扩散项保留最低阶 $\partial_\ell^2 f\simeq f_{ss}$，将平流移到右侧，得到这组 KPZ–Fisher 耦合方程
 
 $$
 \begin{aligned}
@@ -51,7 +62,7 @@ $$
 \end{aligned}
 $$
 
-当 $h_s\gt0$，横向速度 $u_s$ 为负。频率方程右端的形态项来自 $-u_s f_s$，因此系数为正。若轮廓局部平坦且 $\alpha=0$，组成方程退化为一维反应扩散方程。这组确定性方程适用于可用单值函数表示的薄前沿和小斜率，显式材料应力及粗糙化噪声需要额外建模。[Swartz 等（2023），式 1–2](https://doi.org/10.1103/PhysRevE.108.L032301)
+当 $h_s\gt0$，横向速度 $u_s$ 为负。频率方程右端的形态项来自 $-u_s f_s$，因此系数为正。若 $h_s=0$，该处的几何横移为零。平直初始前沿在 $\alpha=0$ 时保持平直，组成方程退化为一维反应扩散。这组确定性方程适用于可用单值函数表示的薄前沿和小斜率，显式材料应力及粗糙化噪声需要额外建模。[Swartz 等（2023），式 1–2](https://doi.org/10.1103/PhysRevE.108.L032301)
 
 | 数学项 | 实际过程 | 适用前提 |
 | --- | --- | --- |

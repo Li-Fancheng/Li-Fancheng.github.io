@@ -1,5 +1,5 @@
 ---
-title: "菌落生长与机械输运"
+title: "Growth Mechanics and Biomass Transport"
 subtitle: "细胞接触、连续压力与生物膜深度模型"
 date: 2026-12-10
 summary: "细胞分裂和接触推挤、连续压力场与生物膜的深度输运。"

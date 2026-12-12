@@ -1,5 +1,5 @@
 ---
-title: "前沿形态与谱系动力学"
+title: "Front Morphology and Competition"
 subtitle: "粗糙界面、KPZ–Fisher 耦合与 Cole–Hopf 变换"
 date: 2026-12-11
 summary: "局部法线、几何横移与 KPZ–Fisher 方程中的前沿竞争。"
