@@ -115,6 +115,15 @@
   max-width: none;
 }
 
+.microbial-models-note .cell-cycle-table { position: relative; }
+.microbial-models-note .cell-cycle-table table:has(th:nth-child(5)) {
+  width: 100%;
+  min-width: 47rem;
+}
+.microbial-models-note .cell-cycle-table table:has(th:nth-child(5)) th:nth-child(2) {
+  width: 28%;
+}
+
 .microbial-observations {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
